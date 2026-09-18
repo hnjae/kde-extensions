@@ -21,10 +21,10 @@ QtQuick.Item {
     property bool showTitle: true
     property int titleVisibilityThreshold: TaskMetricsLogic.titleVisibilityThreshold()
     property int iconExtentOverride: -1
+    property int sourceIndex: -1
     property real contentOpacity: 1
     property real naturalWidthMinimum: 0
     property real slotWidth: 0
-    property var modelIndex
     property var taskData: ({})
     property var visualParent: root
     readonly property int contentBottomMargin: taskFrame.contentBottomMargin
@@ -64,7 +64,7 @@ QtQuick.Item {
         id: taskLikeInteraction
 
         contextMenuOpen: root.contextMenuOpen
-        modelIndex: root.modelIndex
+        sourceIndex: root.sourceIndex
         taskData: root.taskData
         visualParent: root.visualParent
 

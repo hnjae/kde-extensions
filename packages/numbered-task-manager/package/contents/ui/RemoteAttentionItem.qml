@@ -18,8 +18,8 @@ AttentionItem {
 
     count: root.source.itemCount
     iconSource: root.source.itemIconSource
-    modelIndex: root.source.itemModelIndex
     slotWidth: root.vertical ? 0 : root.taskSlotWidth
+    sourceIndex: root.source.itemSourceIndex
     taskData: root.source.itemTaskData
     title: root.source.itemTitle
     visible: root.source.itemVisible

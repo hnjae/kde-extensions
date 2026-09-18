@@ -25,6 +25,11 @@ TestCase {
             lastArgument = url;
             return 3;
         }
+        function makePersistentModelIndex(index) {
+            lastCall = "makePersistentModelIndex";
+            lastArgument = index;
+            return "persistent-" + index;
+        }
         function requestActivate(index) {
             lastCall = "requestActivate";
             lastArgument = index;
@@ -67,9 +72,9 @@ TestCase {
     }
 
     function test_delegates_commands_and_reads() {
-        activationPort.requestActivate("index-1");
+        activationPort.requestActivate(2);
         compare(model.lastCall, "requestActivate");
-        compare(model.lastArgument, "index-1");
+        compare(model.lastArgument, "persistent-2");
 
         verify(launcherCommandPort.requestAddLauncher("applications:b.desktop"));
         compare(model.lastCall, "requestAddLauncher");
@@ -81,7 +86,7 @@ TestCase {
 
         verify(taskCommandPort.supportsContextMenuTaskRequest("requestClose"));
         verify(!taskCommandPort.supportsContextMenuTaskRequest("unknown"));
-        taskCommandPort.requestClose("index-2");
+        taskCommandPort.requestClose(3);
         compare(model.lastCall, "requestClose");
     }
 }

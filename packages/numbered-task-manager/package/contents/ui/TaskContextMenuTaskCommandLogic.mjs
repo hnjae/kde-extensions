@@ -4,12 +4,12 @@
 import { actionResult } from "./ActionResultLogic.mjs";
 import { assignErrorContext } from "./ErrorContextLogic.mjs";
 import { normalizedContextMenuTaskCommand } from "./TaskContextMenuCommandLogic.mjs";
-import { isActionableModelIndex } from "./TaskEntryLogic.mjs";
+import { isActionableSourceIndex } from "./TaskEntryLogic.mjs";
 
-export function contextMenuTaskRequestContext(modelIndex, task) {
+export function contextMenuTaskRequestContext(sourceIndex, task) {
   const entry = task || {};
   const context = {
-    modelIndexValid: isActionableModelIndex(modelIndex),
+    sourceIndexValid: isActionableSourceIndex(sourceIndex),
   };
 
   if (entry.entryKey) {
@@ -90,10 +90,10 @@ export function hasContextMenuTaskRequestMethod(taskModel, requestMethod) {
   }
 }
 
-export function contextMenuTaskRequest(command, taskModel, modelIndex, task) {
+export function contextMenuTaskRequest(command, taskModel, sourceIndex, task) {
   const taskCommand = normalizedContextMenuTaskCommand(command);
   const requestAction = taskCommand.requestMethod || "taskRequest";
-  const context = contextMenuTaskRequestContext(modelIndex, task);
+  const context = contextMenuTaskRequestContext(sourceIndex, task);
 
   if (!taskModel) {
     return actionResult(
@@ -105,10 +105,10 @@ export function contextMenuTaskRequest(command, taskModel, modelIndex, task) {
     );
   }
 
-  if (!isActionableModelIndex(modelIndex)) {
+  if (!isActionableSourceIndex(sourceIndex)) {
     return actionResult(
       requestAction,
-      "invalid-model-index",
+      "invalid-source-index",
       false,
       true,
       context,
@@ -138,9 +138,9 @@ export function contextMenuTaskRequest(command, taskModel, modelIndex, task) {
   return Object.assign(
     actionResult(requestAction, "ready", true, false, context),
     {
-      modelIndex,
       requestArguments: taskCommand.arguments,
       requestMethod: requestAction,
+      sourceIndex,
     },
   );
 }
@@ -155,49 +155,49 @@ export function executeContextMenuTaskRequest(requestResult, taskModel) {
     const argument = Array.from(request.requestArguments || [])[0];
     switch (request.requestMethod) {
       case "requestNewInstance":
-        taskModel.requestNewInstance(request.modelIndex);
+        taskModel.requestNewInstance(request.sourceIndex);
         break;
       case "requestMove":
-        taskModel.requestMove(request.modelIndex);
+        taskModel.requestMove(request.sourceIndex);
         break;
       case "requestResize":
-        taskModel.requestResize(request.modelIndex);
+        taskModel.requestResize(request.sourceIndex);
         break;
       case "requestToggleMinimized":
-        taskModel.requestToggleMinimized(request.modelIndex);
+        taskModel.requestToggleMinimized(request.sourceIndex);
         break;
       case "requestToggleMaximized":
-        taskModel.requestToggleMaximized(request.modelIndex);
+        taskModel.requestToggleMaximized(request.sourceIndex);
         break;
       case "requestToggleKeepAbove":
-        taskModel.requestToggleKeepAbove(request.modelIndex);
+        taskModel.requestToggleKeepAbove(request.sourceIndex);
         break;
       case "requestToggleKeepBelow":
-        taskModel.requestToggleKeepBelow(request.modelIndex);
+        taskModel.requestToggleKeepBelow(request.sourceIndex);
         break;
       case "requestToggleFullScreen":
-        taskModel.requestToggleFullScreen(request.modelIndex);
+        taskModel.requestToggleFullScreen(request.sourceIndex);
         break;
       case "requestToggleShaded":
-        taskModel.requestToggleShaded(request.modelIndex);
+        taskModel.requestToggleShaded(request.sourceIndex);
         break;
       case "requestToggleNoBorder":
-        taskModel.requestToggleNoBorder(request.modelIndex);
+        taskModel.requestToggleNoBorder(request.sourceIndex);
         break;
       case "requestToggleExcludeFromCapture":
-        taskModel.requestToggleExcludeFromCapture(request.modelIndex);
+        taskModel.requestToggleExcludeFromCapture(request.sourceIndex);
         break;
       case "requestClose":
-        taskModel.requestClose(request.modelIndex);
+        taskModel.requestClose(request.sourceIndex);
         break;
       case "requestActivities":
-        taskModel.requestActivities(request.modelIndex, argument);
+        taskModel.requestActivities(request.sourceIndex, argument);
         break;
       case "requestVirtualDesktops":
-        taskModel.requestVirtualDesktops(request.modelIndex, argument);
+        taskModel.requestVirtualDesktops(request.sourceIndex, argument);
         break;
       case "requestNewVirtualDesktop":
-        taskModel.requestNewVirtualDesktop(request.modelIndex);
+        taskModel.requestNewVirtualDesktop(request.sourceIndex);
         break;
       default:
         return actionResult(

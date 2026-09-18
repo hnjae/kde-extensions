@@ -8,8 +8,8 @@ export function roleData(roleSource, role, fallback) {
   if (
     !source.hasTask ||
     !source.rolePort ||
-    source.modelIndex === undefined ||
-    source.modelIndex === null ||
+    source.sourceIndex === undefined ||
+    source.sourceIndex === null ||
     role === undefined ||
     role === null ||
     typeof source.rolePort.data !== "function"
@@ -17,7 +17,7 @@ export function roleData(roleSource, role, fallback) {
     return fallback;
   }
 
-  const value = source.rolePort.data(source.modelIndex, role);
+  const value = source.rolePort.data(source.sourceIndex, role);
   return value === undefined || value === null ? fallback : value;
 }
 

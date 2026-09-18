@@ -47,7 +47,8 @@ TestCase {
         sourceModel: "normal"
         sourceRow: 2
         roles: ({
-                isWindow: true
+                activities: 3,
+                isWindow: "not-a-boolean"
             })
     }
     NumberedTaskManager.NormalTaskStoreAdapter {

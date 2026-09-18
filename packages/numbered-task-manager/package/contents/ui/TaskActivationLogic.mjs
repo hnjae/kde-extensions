@@ -3,7 +3,7 @@
 
 import { actionResult } from "./ActionResultLogic.mjs";
 import { assignErrorContext } from "./ErrorContextLogic.mjs";
-import { isActionableModelIndex } from "./TaskEntryLogic.mjs";
+import { isActionableSourceIndex } from "./TaskEntryLogic.mjs";
 import {
   activationTargetForShortcutIndex,
   isNormalVisibleItem,
@@ -18,9 +18,6 @@ export function taskContext(task, options) {
 
   if (entry.entryKey) {
     context.entryKey = entry.entryKey;
-  }
-  if (requestOptions.requireSourceIndex !== undefined) {
-    context.requireSourceIndex = Boolean(requestOptions.requireSourceIndex);
   }
   if (entry.sourceIndex !== undefined) {
     context.sourceIndex = entry.sourceIndex;
@@ -39,11 +36,6 @@ export function taskContext(task, options) {
   }
 
   return context;
-}
-
-export function hasActivationSourceIndex(task) {
-  const entry = task || {};
-  return !(entry.sourceIndex === undefined || entry.sourceIndex < 0);
 }
 
 export function rejectedActivation(action, code, diagnostic, task, options) {
@@ -71,20 +63,10 @@ export function taskActivationRequest(action, task, options) {
     );
   }
 
-  if (requestOptions.requireSourceIndex && !hasActivationSourceIndex(entry)) {
+  if (!isActionableSourceIndex(entry.sourceIndex)) {
     return rejectedActivation(
       requestAction,
       "invalid-source-index",
-      true,
-      entry,
-      requestOptions,
-    );
-  }
-
-  if (!isActionableModelIndex(entry.modelIndex)) {
-    return rejectedActivation(
-      requestAction,
-      "invalid-model-index",
       true,
       entry,
       requestOptions,
@@ -100,7 +82,7 @@ export function taskActivationRequest(action, task, options) {
       taskContext(entry, requestOptions),
     ),
     {
-      modelIndex: entry.modelIndex,
+      sourceIndex: entry.sourceIndex,
       sourceModel: requestOptions.sourceModel || "",
     },
   );
@@ -110,8 +92,8 @@ export function activationExecutionContext(requestResult) {
   const request = requestResult || {};
   const context = Object.assign({}, request.context || {});
 
-  if (context.modelIndexValid === undefined) {
-    context.modelIndexValid = isActionableModelIndex(request.modelIndex);
+  if (context.sourceIndexValid === undefined) {
+    context.sourceIndexValid = isActionableSourceIndex(request.sourceIndex);
   }
   if (request.sourceModel && !context.sourceModel) {
     context.sourceModel = request.sourceModel;
@@ -166,7 +148,6 @@ export function shortcutActivationOptions(targetItem, shortcutIndex) {
   const kind = item.kind || "";
 
   return {
-    requireSourceIndex: isNormalVisibleItem(item),
     shortcutIndex,
     sourceModel: item.sourceModel || kind,
     targetKind: kind,

@@ -9,14 +9,14 @@ import "TaskContextMenuTaskCommandLogic.mjs" as TaskContextMenuTaskCommandLogic
 QtQuick.QtObject {
     id: root
 
-    property var modelIndex
+    property int sourceIndex: -1
     property var task: ({})
     property var taskCommandPort
 
     signal actionResult(var result)
 
     function requestTaskModelCommand(command) {
-        const result = TaskContextMenuTaskCommandLogic.contextMenuTaskRequest(command, taskCommandPort, modelIndex, task);
+        const result = TaskContextMenuTaskCommandLogic.contextMenuTaskRequest(command, taskCommandPort, sourceIndex, task);
         if (!result.ok) {
             actionResult(result);
             return result;

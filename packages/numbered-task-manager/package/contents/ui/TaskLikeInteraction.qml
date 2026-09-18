@@ -11,7 +11,7 @@ QtQuick.Item {
     id: root
 
     property bool contextMenuOpen: false
-    property var modelIndex
+    property int sourceIndex: -1
     property var taskData: ({})
     property var visualParent: root
     readonly property bool highlighted: pointerHandler.hovered || root.activeFocus || root.contextMenuOpen
@@ -57,7 +57,7 @@ QtQuick.Item {
 
         onTriggered: {
             root.forceActiveFocus(QtQuick.Qt.MouseFocusReason);
-            root.contextMenuRequested(TaskInteractionLogic.taskContextMenuRequest(root.modelIndex, root.taskData, root.visualParent));
+            root.contextMenuRequested(TaskInteractionLogic.taskContextMenuRequest(root.sourceIndex, root.taskData, root.visualParent));
         }
     }
 }

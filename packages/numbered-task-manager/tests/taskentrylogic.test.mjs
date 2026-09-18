@@ -10,11 +10,8 @@ const logic = await loadQmlJsModule(
   [
     "boolValue",
     "createBaseTaskEntry",
-    "hasValidModelIndex",
-    "isActionableModelIndex",
-    "isActionableModelIndexState",
+    "isActionableSourceIndex",
     "launcherUrlFromRoles",
-    "modelIndexState",
     "normalTaskIconFallback",
     "numberValue",
     "remoteAttentionIconFallback",
@@ -26,22 +23,13 @@ const logic = await loadQmlJsModule(
 );
 const plain = (value) => JSON.parse(JSON.stringify(value));
 
-assert.equal(logic.hasValidModelIndex(null), false);
-assert.equal(logic.hasValidModelIndex({ valid: false }), false);
-assert.equal(logic.hasValidModelIndex({ valid: true }), true);
-assert.equal(logic.hasValidModelIndex({}), true);
-assert.equal(logic.modelIndexState(null), "missing");
-assert.equal(logic.modelIndexState({ valid: false }), "invalid");
-assert.equal(logic.modelIndexState({ valid: true }), "valid");
-assert.equal(logic.modelIndexState({}), "unknown-shape");
-assert.equal(logic.isActionableModelIndex(null), false);
-assert.equal(logic.isActionableModelIndex({ valid: false }), false);
-assert.equal(logic.isActionableModelIndex({ valid: true }), true);
-assert.equal(logic.isActionableModelIndex({}), true);
-assert.equal(logic.isActionableModelIndexState("missing"), false);
-assert.equal(logic.isActionableModelIndexState("invalid"), false);
-assert.equal(logic.isActionableModelIndexState("valid"), true);
-assert.equal(logic.isActionableModelIndexState("unknown-shape"), true);
+assert.equal(logic.isActionableSourceIndex(undefined), false);
+assert.equal(logic.isActionableSourceIndex(null), false);
+assert.equal(logic.isActionableSourceIndex(-1), false);
+assert.equal(logic.isActionableSourceIndex("3"), true);
+assert.equal(logic.isActionableSourceIndex(0), true);
+assert.equal(logic.isActionableSourceIndex(12), true);
+assert.equal(logic.isActionableSourceIndex(1.5), false);
 
 assert.equal(logic.boolValue(1), true);
 assert.equal(logic.boolValue(0), false);
@@ -73,7 +61,6 @@ assert.deepEqual(
         isOnAllVirtualDesktops: 1,
         isLauncher: "launcher",
         isWindow: {},
-        modelIndex: {},
         virtualDesktops: {},
       },
       {
@@ -139,15 +126,6 @@ assert.deepEqual(
       field: "activities",
     },
     {
-      code: "unknown-model-index-shape",
-      context: {
-        publicationKey: "normal:1",
-        sourceModel: "normal",
-        sourceRow: 3,
-      },
-      field: "modelIndex",
-    },
-    {
       code: "invalid-list",
       context: {
         publicationKey: "normal:1",
@@ -163,7 +141,12 @@ assert.deepEqual(
     logic.taskEntryDiagnostics(
       {
         index: 1,
-        modelIndex: { valid: false },
+        activities: ["work"],
+        demandingAttention: false,
+        isOnAllVirtualDesktops: false,
+        isLauncher: false,
+        isWindow: true,
+        virtualDesktops: { 0: "desktop-a", length: 1 },
       },
       {
         sourceModel: "remoteAttention",
@@ -171,16 +154,7 @@ assert.deepEqual(
       },
     ),
   ),
-  [
-    {
-      code: "invalid-model-index",
-      context: {
-        sourceModel: "remoteAttention",
-        sourceRow: 1,
-      },
-      field: "modelIndex",
-    },
-  ],
+  [],
 );
 assert.deepEqual(
   plain(
@@ -191,23 +165,12 @@ assert.deepEqual(
       isOnAllVirtualDesktops: false,
       isLauncher: false,
       isWindow: true,
-      modelIndex: { valid: true },
       virtualDesktops: { 0: "desktop-a", length: 1 },
     }),
   ),
   [],
 );
-assert.deepEqual(
-  plain(
-    logic.taskEntryDiagnostics({
-      index: 1,
-      modelIndex: { valid: true },
-    }),
-  ),
-  [],
-);
 
-const modelIndex = { valid: true };
 const baseTask = logic.createBaseTaskEntry(
   {
     activities: ["work"],
@@ -218,7 +181,6 @@ const baseTask = logic.createBaseTaskEntry(
     isOnAllVirtualDesktops: false,
     isWindow: true,
     launcherUrl: "app.desktop",
-    modelIndex,
     virtualDesktops: ["desktop-a"],
   },
   "application-x-executable",
@@ -231,6 +193,6 @@ assert.equal(baseTask.index, 7);
 assert.equal(baseTask.isOnAllVirtualDesktops, false);
 assert.equal(baseTask.isWindow, true);
 assert.equal(baseTask.launcherUrl, "app.desktop");
-assert.equal(baseTask.modelIndex, modelIndex);
 assert.equal(baseTask.title, "Fallback App");
 assert.deepEqual(plain(baseTask.virtualDesktops), ["desktop-a"]);
+assert.equal("modelIndex" in baseTask, false);

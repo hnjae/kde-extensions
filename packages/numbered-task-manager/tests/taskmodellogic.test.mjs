@@ -22,7 +22,6 @@ const createNormalTaskEntry = (roles) => logic.createNormalTaskEntry(roles);
 
 assert.equal(logic.createNormalTaskEntry.length, 1);
 
-const modelIndex = { valid: true };
 const normalTask = createNormalTaskEntry({
   activities: ["work"],
   active: 1,
@@ -35,7 +34,6 @@ const normalTask = createNormalTaskEntry({
   launcherPinned: true,
   launcherPosition: 2,
   launcherUrl: "app.desktop",
-  modelIndex,
   virtualDesktops: ["desktop-a"],
 });
 assert.deepEqual(plain(normalTask.activities), ["work"]);
@@ -50,7 +48,7 @@ assert.equal(normalTask.isMinimized, true);
 assert.equal(normalTask.launcherBacked, false);
 assert.equal(normalTask.launcherPosition, 2);
 assert.equal(normalTask.launcherUrl, "app.desktop");
-assert.equal(normalTask.modelIndex, modelIndex);
+assert.equal("modelIndex" in normalTask, false);
 assert.equal(normalTask.moveIndex, 7);
 assert.equal(normalTask.sourceIndex, 7);
 assert.equal(normalTask.title, "Fallback App");

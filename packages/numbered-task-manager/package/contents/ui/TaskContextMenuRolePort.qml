@@ -13,12 +13,16 @@ QtQml.QtObject {
     readonly property var atm: TaskManager.AbstractTasksModel
     property var taskModel
 
-    function hasTask(modelIndex) {
-        return Boolean(taskModel) && TaskEntryLogic.hasValidModelIndex(modelIndex);
+    function modelIndex(sourceIndex) {
+        return taskModel.makePersistentModelIndex(sourceIndex);
     }
 
-    function data(modelIndex, role) {
-        return taskModel.data(modelIndex, role);
+    function hasTask(sourceIndex) {
+        return Boolean(taskModel) && TaskEntryLogic.isActionableSourceIndex(sourceIndex) && modelIndex(sourceIndex).valid;
+    }
+
+    function data(sourceIndex, role) {
+        return taskModel.data(modelIndex(sourceIndex), role);
     }
 
     function roleIds() {

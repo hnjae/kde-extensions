@@ -31,7 +31,7 @@ QtQuick.Item {
     property bool vertical: false
     property int titleVisibilityThreshold: TaskMetricsLogic.titleVisibilityThreshold()
     property var iconSource: TaskEntryLogic.normalTaskIconFallback()
-    property var modelIndex
+    property int sourceIndex: -1
     property var taskData: ({})
     property var canDropTask
     property bool dropHover: false
@@ -133,7 +133,7 @@ QtQuick.Item {
             launcher: root.launcher
             minimized: root.minimized
             mutedLauncher: root.pinnedLauncherOnly
-            modelIndex: root.modelIndex
+            sourceIndex: root.sourceIndex
             naturalWidthMinimum: TaskMetricsLogic.normalNaturalWidthMinimum(root.showTitle)
             showTitle: root.showTitle
             slotWidth: root.slotWidth

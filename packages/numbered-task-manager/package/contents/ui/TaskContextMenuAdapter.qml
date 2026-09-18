@@ -56,7 +56,7 @@ QtQuick.Item {
         const menu = root.menuComponent.createObject(visualParent, {
             desktopActionBackend: root.desktopActionBackend,
             launcherReadPort: root.launcherReadPort,
-            modelIndex: menuRequest.modelIndex,
+            sourceIndex: menuRequest.sourceIndex,
             task: menuRequest.task || {},
             taskCommandPort: root.taskCommandPort,
             taskRolePort: menuRequest.taskRolePort,

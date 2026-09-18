@@ -30,7 +30,7 @@ QtQuick.Item {
     readonly property bool itemVisible: Boolean(root.visibleItem)
     readonly property int itemCount: root.visibleItem ? root.visibleItem.count || 0 : 0
     readonly property var itemIconSource: root.itemEntry.iconSource || TaskEntryLogic.remoteAttentionIconFallback()
-    readonly property var itemModelIndex: root.itemEntry.modelIndex
+    readonly property int itemSourceIndex: root.itemEntry.sourceIndex ?? -1
     readonly property var itemTaskData: root.itemEntry
     readonly property string itemTitle: root.itemEntry.title || ""
 
@@ -52,8 +52,8 @@ QtQuick.Item {
         return root.isInCurrentActivity(activities);
     }
 
-    function requestActivate(modelIndex) {
-        root.taskModel.requestActivate(modelIndex);
+    function requestActivate(sourceIndex) {
+        root.taskModel.requestActivate(root.taskModel.makePersistentModelIndex(sourceIndex));
     }
 
     function requestVisibleActivation() {
@@ -108,7 +108,6 @@ QtQuick.Item {
 
             property string launcherUrl: TaskEntryLogic.launcherUrlFromRoles(model.LauncherUrlWithoutIcon, model.LauncherUrl)
             property var lifecycleState: RemoteAttentionLogic.createRemoteAttentionSourceRowState()
-            property var persistentModelIndex: root.taskModel.makePersistentModelIndex(index)
             property string publishedKey: ""
             property var taskInfo: RemoteAttentionLogic.createRemoteAttentionEntry({
                 activities: model.Activities,
@@ -120,7 +119,6 @@ QtQuick.Item {
                 isOnAllVirtualDesktops: model.IsOnAllVirtualDesktops,
                 isWindow: model.IsWindow,
                 launcherUrl,
-                modelIndex: persistentModelIndex,
                 virtualDesktops: model.VirtualDesktops,
                 winIds: model.WinIdList
             })
@@ -141,7 +139,6 @@ QtQuick.Item {
                         index: index,
                         isOnAllVirtualDesktops: model.IsOnAllVirtualDesktops,
                         isWindow: model.IsWindow,
-                        modelIndex: persistentModelIndex,
                         virtualDesktops: model.VirtualDesktops
                     })
                 sourceModel: VisibleTaskItemsLogic.remoteAttentionItemKind

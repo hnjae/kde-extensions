@@ -10,6 +10,10 @@ QtQuick.QtObject {
 
     property var taskModel
 
+    function modelIndex(sourceIndex) {
+        return taskModel.makePersistentModelIndex(sourceIndex);
+    }
+
     function supportsContextMenuTaskRequest(requestMethod) {
         switch (requestMethod) {
         case "requestNewInstance":
@@ -33,63 +37,63 @@ QtQuick.QtObject {
         }
     }
 
-    function requestNewInstance(modelIndex) {
-        taskModel.requestNewInstance(modelIndex);
+    function requestNewInstance(sourceIndex) {
+        taskModel.requestNewInstance(modelIndex(sourceIndex));
     }
 
-    function requestMove(modelIndex) {
-        taskModel.requestMove(modelIndex);
+    function requestMove(sourceIndex) {
+        taskModel.requestMove(modelIndex(sourceIndex));
     }
 
-    function requestResize(modelIndex) {
-        taskModel.requestResize(modelIndex);
+    function requestResize(sourceIndex) {
+        taskModel.requestResize(modelIndex(sourceIndex));
     }
 
-    function requestToggleMinimized(modelIndex) {
-        taskModel.requestToggleMinimized(modelIndex);
+    function requestToggleMinimized(sourceIndex) {
+        taskModel.requestToggleMinimized(modelIndex(sourceIndex));
     }
 
-    function requestToggleMaximized(modelIndex) {
-        taskModel.requestToggleMaximized(modelIndex);
+    function requestToggleMaximized(sourceIndex) {
+        taskModel.requestToggleMaximized(modelIndex(sourceIndex));
     }
 
-    function requestToggleKeepAbove(modelIndex) {
-        taskModel.requestToggleKeepAbove(modelIndex);
+    function requestToggleKeepAbove(sourceIndex) {
+        taskModel.requestToggleKeepAbove(modelIndex(sourceIndex));
     }
 
-    function requestToggleKeepBelow(modelIndex) {
-        taskModel.requestToggleKeepBelow(modelIndex);
+    function requestToggleKeepBelow(sourceIndex) {
+        taskModel.requestToggleKeepBelow(modelIndex(sourceIndex));
     }
 
-    function requestToggleFullScreen(modelIndex) {
-        taskModel.requestToggleFullScreen(modelIndex);
+    function requestToggleFullScreen(sourceIndex) {
+        taskModel.requestToggleFullScreen(modelIndex(sourceIndex));
     }
 
-    function requestToggleShaded(modelIndex) {
-        taskModel.requestToggleShaded(modelIndex);
+    function requestToggleShaded(sourceIndex) {
+        taskModel.requestToggleShaded(modelIndex(sourceIndex));
     }
 
-    function requestToggleNoBorder(modelIndex) {
-        taskModel.requestToggleNoBorder(modelIndex);
+    function requestToggleNoBorder(sourceIndex) {
+        taskModel.requestToggleNoBorder(modelIndex(sourceIndex));
     }
 
-    function requestToggleExcludeFromCapture(modelIndex) {
-        taskModel.requestToggleExcludeFromCapture(modelIndex);
+    function requestToggleExcludeFromCapture(sourceIndex) {
+        taskModel.requestToggleExcludeFromCapture(modelIndex(sourceIndex));
     }
 
-    function requestClose(modelIndex) {
-        taskModel.requestClose(modelIndex);
+    function requestClose(sourceIndex) {
+        taskModel.requestClose(modelIndex(sourceIndex));
     }
 
-    function requestActivities(modelIndex, activities) {
-        taskModel.requestActivities(modelIndex, activities);
+    function requestActivities(sourceIndex, activities) {
+        taskModel.requestActivities(modelIndex(sourceIndex), activities);
     }
 
-    function requestVirtualDesktops(modelIndex, virtualDesktops) {
-        taskModel.requestVirtualDesktops(modelIndex, virtualDesktops);
+    function requestVirtualDesktops(sourceIndex, virtualDesktops) {
+        taskModel.requestVirtualDesktops(modelIndex(sourceIndex), virtualDesktops);
     }
 
-    function requestNewVirtualDesktop(modelIndex) {
-        taskModel.requestNewVirtualDesktop(modelIndex);
+    function requestNewVirtualDesktop(sourceIndex) {
+        taskModel.requestNewVirtualDesktop(modelIndex(sourceIndex));
     }
 }

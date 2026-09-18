@@ -73,7 +73,7 @@ QtQuick.QtObject {
         }
 
         try {
-            target.requestActivate(result.modelIndex);
+            target.requestActivate(result.sourceIndex);
         } catch (error) {
             executionResult = TaskActivationLogic.activationExecutionResult(result, target, error);
             root.actionResult(executionResult);

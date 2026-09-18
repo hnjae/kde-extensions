@@ -53,21 +53,21 @@ assert.equal(
   false,
 );
 
-const modelIndex = { row: 5, valid: true };
+const sourceIndex = 5;
 const taskData = { entryKey: "task-a", title: "Task A" };
 const visualParent = { width: 160 };
 assert.deepEqual(
-  plain(logic.taskContextMenuRequest(modelIndex, taskData, visualParent)),
+  plain(logic.taskContextMenuRequest(sourceIndex, taskData, visualParent)),
   {
-    modelIndex,
+    sourceIndex,
     task: taskData,
     visualParent,
   },
 );
 assert.deepEqual(
-  plain(logic.taskContextMenuRequest(modelIndex, null, visualParent)),
+  plain(logic.taskContextMenuRequest(sourceIndex, null, visualParent)),
   {
-    modelIndex,
+    sourceIndex,
     task: {},
     visualParent,
   },

@@ -64,7 +64,6 @@ QtQuick.Item {
             property int launcherRevisionToken: root.launcherRevision
             property int launcherPosition: launcherPositionForUrl(launcherUrl, launcherRevisionToken)
             property bool launcherPinned: launcherPosition !== -1
-            property var persistentModelIndex: root.taskModel.makePersistentModelIndex(index)
             property var lifecycleState: NormalTaskSourceLifecycleLogic.createNormalTaskSourceRowState()
             property string publishedKey: ""
             property var taskInfo: TaskModelLogic.createNormalTaskEntry({
@@ -101,7 +100,6 @@ QtQuick.Item {
                 launcherPinned,
                 launcherPosition,
                 launcherUrl,
-                modelIndex: persistentModelIndex,
                 virtualDesktops: model.VirtualDesktops
             })
             property bool qualifies: TaskScopeLogic.normalTaskQualifies(taskInfo, activities => root.taskIsInCurrentActivity(activities), root.currentDesktop)
@@ -121,7 +119,6 @@ QtQuick.Item {
                         isLauncher: model.IsLauncher,
                         isOnAllVirtualDesktops: model.IsOnAllVirtualDesktops,
                         isWindow: model.IsWindow,
-                        modelIndex: persistentModelIndex,
                         virtualDesktops: model.VirtualDesktops
                     })
                 sourceModel: VisibleTaskItemsLogic.normalItemKind

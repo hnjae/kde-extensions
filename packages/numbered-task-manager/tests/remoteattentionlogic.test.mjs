@@ -29,7 +29,6 @@ const createRemoteAttentionEntry = (roles) =>
 
 assert.equal(logic.createRemoteAttentionEntry.length, 1);
 
-const modelIndex = { valid: true };
 const remoteTask = createRemoteAttentionEntry({
   activities: ["work"],
   appName: "Remote App",
@@ -39,7 +38,6 @@ const remoteTask = createRemoteAttentionEntry({
   isOnAllVirtualDesktops: false,
   isWindow: true,
   launcherUrl: "remote.desktop",
-  modelIndex,
   virtualDesktops: ["desktop-b"],
   winIds: [42],
 });
@@ -49,7 +47,7 @@ assert.equal(remoteTask.iconSource, "dialog-warning");
 assert.equal(remoteTask.index, 3);
 assert.equal(remoteTask.isWindow, true);
 assert.equal(remoteTask.launcherUrl, "remote.desktop");
-assert.equal(remoteTask.modelIndex, modelIndex);
+assert.equal("modelIndex" in remoteTask, false);
 assert.equal(remoteTask.title, "Remote App");
 assert.deepEqual(plain(remoteTask.virtualDesktops), ["desktop-b"]);
 assert.deepEqual(plain(remoteTask.winIds), [42]);

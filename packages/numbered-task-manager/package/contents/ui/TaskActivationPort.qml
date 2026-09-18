@@ -10,7 +10,11 @@ QtQuick.QtObject {
 
     property var taskModel
 
-    function requestActivate(modelIndex) {
-        taskModel.requestActivate(modelIndex);
+    function modelIndex(sourceIndex) {
+        return taskModel.makePersistentModelIndex(sourceIndex);
+    }
+
+    function requestActivate(sourceIndex) {
+        taskModel.requestActivate(modelIndex(sourceIndex));
     }
 }

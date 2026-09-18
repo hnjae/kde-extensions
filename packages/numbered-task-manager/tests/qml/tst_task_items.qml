@@ -43,9 +43,7 @@ TestCase {
         id: remoteSource
         property int itemCount: 2
         property var itemIconSource: ""
-        property var itemModelIndex: ({
-                valid: true
-            })
+        property int itemSourceIndex: 4
         property var itemTaskData: ({
                 title: "Attention"
             })
@@ -88,9 +86,6 @@ TestCase {
                     entryKey: "task",
                     isLauncher: false,
                     launcherBacked: false,
-                    modelIndex: {
-                        valid: true
-                    },
                     sourceIndex: 3,
                     title: "Task"
                 }

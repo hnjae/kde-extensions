@@ -22,7 +22,7 @@ TestCase {
         Item {
             property var desktopActionBackend
             property var launcherReadPort
-            property var modelIndex
+            property int sourceIndex: -1
             property var task
             property var taskCommandPort
             property var taskRolePort
@@ -67,9 +67,7 @@ TestCase {
         let opened = 0;
         let closed = 0;
         menuAdapter.openTaskContextMenu({
-            modelIndex: {
-                valid: true
-            },
+            sourceIndex: 2,
             onContextMenuOpened: () => ++opened,
             onContextMenuClosed: () => ++closed,
             task: {},

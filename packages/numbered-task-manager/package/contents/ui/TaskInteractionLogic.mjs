@@ -38,9 +38,9 @@ export function canAcceptTaskDrop(sourceIndex, targetIndex, canDropTask) {
   return Boolean(canDropTask(sourceIndex, targetIndex));
 }
 
-export function taskContextMenuRequest(modelIndex, taskData, visualParent) {
+export function taskContextMenuRequest(sourceIndex, taskData, visualParent) {
   return {
-    modelIndex,
+    sourceIndex,
     task: taskData || {},
     visualParent,
   };

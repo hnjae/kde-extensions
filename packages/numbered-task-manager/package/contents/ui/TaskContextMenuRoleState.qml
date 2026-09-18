@@ -9,11 +9,11 @@ import "TaskContextMenuRoleLogic.mjs" as TaskContextMenuRoleLogic
 QtQml.QtObject {
     id: root
 
-    readonly property bool hasTask: taskRolePort ? taskRolePort.hasTask(modelIndex) : false
+    readonly property bool hasTask: taskRolePort ? taskRolePort.hasTask(sourceIndex) : false
     readonly property bool hasWindowTask: hasTask && taskRoles.isWindow
     readonly property var snapshots: TaskContextMenuRoleLogic.contextMenuRoleSnapshots(roleSource(), roleIds(), task)
     readonly property var taskRoles: snapshots.taskRoles
-    property var modelIndex
+    property int sourceIndex: -1
     property var task: ({})
     property var taskRolePort
 
@@ -24,7 +24,7 @@ QtQml.QtObject {
     function roleSource() {
         return {
             hasTask: hasTask,
-            modelIndex: modelIndex,
+            sourceIndex: sourceIndex,
             rolePort: taskRolePort
         };
     }

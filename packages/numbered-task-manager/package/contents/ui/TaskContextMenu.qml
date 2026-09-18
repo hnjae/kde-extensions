@@ -66,7 +66,7 @@ PlasmaExtras.Menu {
     readonly property var footerActionSection: TaskContextMenuFooterLogic.contextMenuFooterSection(configureFooterActionState, editModeFooterActionState)
     property var launcherReadPort
     required property var desktopActionBackend
-    property var modelIndex
+    property int sourceIndex: -1
     property var task: ({})
     property var taskCommandPort
     property var taskRolePort
@@ -99,7 +99,7 @@ PlasmaExtras.Menu {
     readonly property TaskContextMenuRoleState _roleState: TaskContextMenuRoleState {
         id: roleState
 
-        modelIndex: root.modelIndex
+        sourceIndex: root.sourceIndex
         task: root.task
         taskRolePort: root.taskRolePort
     }
@@ -129,7 +129,7 @@ PlasmaExtras.Menu {
     readonly property TaskContextMenuTaskCommandAdapter _taskCommandAdapter: TaskContextMenuTaskCommandAdapter {
         id: taskCommandAdapter
 
-        modelIndex: root.modelIndex
+        sourceIndex: root.sourceIndex
         task: root.task
         taskCommandPort: root.taskCommandPort
 

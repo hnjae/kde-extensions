@@ -24,7 +24,7 @@ TaskItem {
     width: root.vertical ? root.taskListWidth : root.taskSlotWidth
     slotWidth: root.vertical ? 0 : root.taskSlotWidth
     taskIndex: root.entry.moveIndex ?? root.entry.sourceIndex ?? -1
-    modelIndex: root.entry.modelIndex
+    sourceIndex: root.entry.sourceIndex ?? -1
     slotNumber: root.item.slotNumber || 0
     title: root.entry.title || ""
     showTitle: !(root.entry.launcherBacked && root.entry.isLauncher)

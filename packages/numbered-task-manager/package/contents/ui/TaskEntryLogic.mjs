@@ -1,28 +1,13 @@
 // SPDX-FileCopyrightText: 2026 KIM Hyunjae
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-export function hasValidModelIndex(modelIndex) {
-  return isActionableModelIndex(modelIndex);
-}
-
-export function modelIndexState(modelIndex) {
-  if (!modelIndex) {
-    return "missing";
+export function isActionableSourceIndex(sourceIndex) {
+  if (sourceIndex === null || sourceIndex === "") {
+    return false;
   }
 
-  if (modelIndex.valid === undefined) {
-    return "unknown-shape";
-  }
-
-  return modelIndex.valid ? "valid" : "invalid";
-}
-
-export function isActionableModelIndexState(state) {
-  return state === "valid" || state === "unknown-shape";
-}
-
-export function isActionableModelIndex(modelIndex) {
-  return isActionableModelIndexState(modelIndexState(modelIndex));
+  const value = Number(sourceIndex);
+  return Number.isInteger(value) && value >= 0;
 }
 
 export function taskEntryDiagnostic(code, field, context) {
@@ -69,7 +54,6 @@ export function isListRoleValue(value) {
 export function taskEntryDiagnostics(roles, context) {
   const taskRoles = roles || {};
   const diagnostics = [];
-  const modelIndex = taskRoles.modelIndex;
 
   if (
     taskRoles.index !== undefined &&
@@ -95,21 +79,6 @@ export function taskEntryDiagnostics(roles, context) {
   if (!isListRoleValue(taskRoles.activities)) {
     diagnostics.push(
       taskEntryDiagnostic("invalid-list", "activities", context),
-    );
-  }
-
-  const indexState = modelIndexState(modelIndex);
-  if (indexState === "missing") {
-    diagnostics.push(
-      taskEntryDiagnostic("missing-model-index", "modelIndex", context),
-    );
-  } else if (indexState === "unknown-shape") {
-    diagnostics.push(
-      taskEntryDiagnostic("unknown-model-index-shape", "modelIndex", context),
-    );
-  } else if (indexState === "invalid") {
-    diagnostics.push(
-      taskEntryDiagnostic("invalid-model-index", "modelIndex", context),
     );
   }
 
@@ -171,7 +140,6 @@ export function createBaseTaskEntry(roles, iconFallback) {
     isOnAllVirtualDesktops: boolValue(taskRoles.isOnAllVirtualDesktops),
     isWindow: boolValue(taskRoles.isWindow),
     launcherUrl: stringValue(taskRoles.launcherUrl),
-    modelIndex: taskRoles.modelIndex,
     title: taskTitle(taskRoles.display, taskRoles.appName),
     virtualDesktops: Array.from(taskRoles.virtualDesktops || []),
   };

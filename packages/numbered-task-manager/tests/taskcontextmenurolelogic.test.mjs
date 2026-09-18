@@ -56,10 +56,10 @@ const liveRoles = {
 const roleCalls = [];
 const roleSource = {
   hasTask: true,
-  modelIndex: { row: 5 },
+  sourceIndex: 5,
   rolePort: {
-    data(modelIndex, role) {
-      roleCalls.push({ modelIndex, role });
+    data(resolvedIndex, role) {
+      roleCalls.push({ resolvedIndex, role });
       return liveRoles[role];
     },
   },

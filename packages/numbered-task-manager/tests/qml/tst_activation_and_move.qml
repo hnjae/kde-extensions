@@ -55,7 +55,6 @@ TestCase {
                 kind: "normal",
                 sourceModel: "normal",
                 entry: {
-                    modelIndex: "normal-index",
                     sourceIndex: 0
                 }
             },
@@ -63,7 +62,7 @@ TestCase {
                 kind: "remoteAttention",
                 sourceModel: "remoteAttention",
                 entry: {
-                    modelIndex: "remote-index"
+                    sourceIndex: 1
                 }
             }
         ]
@@ -89,18 +88,17 @@ TestCase {
 
     function test_routes_activation_by_source_owner() {
         verify(activation.activateTaskEntry({
-            modelIndex: "normal-index",
             sourceIndex: 0
         }).ok);
-        compare(normalActivation.requested, "normal-index");
+        compare(normalActivation.requested, 0);
         verify(activation.activateRemoteAttention({
             kind: "remoteAttention",
             sourceModel: "remoteAttention",
             entry: {
-                modelIndex: "remote-index"
+                sourceIndex: 1
             }
         }).ok);
-        compare(remoteActivation.requested, "remote-index");
+        compare(remoteActivation.requested, 1);
     }
 
     function test_moves_only_within_valid_partition() {

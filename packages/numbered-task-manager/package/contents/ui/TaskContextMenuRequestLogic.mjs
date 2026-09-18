@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 import { actionResult } from "./ActionResultLogic.mjs";
-import { isActionableModelIndex } from "./TaskEntryLogic.mjs";
+import { isActionableSourceIndex } from "./TaskEntryLogic.mjs";
 
 export function contextMenuRequestContext(request) {
   const menuRequest = request || {};
@@ -11,7 +11,7 @@ export function contextMenuRequestContext(request) {
 
   return {
     entryKey: task.entryKey || "",
-    modelIndexValid: isActionableModelIndex(menuRequest.modelIndex),
+    sourceIndexValid: isActionableSourceIndex(menuRequest.sourceIndex),
     title: task.title || "",
     visualParentWidth: visualParent.width || 0,
   };
@@ -41,10 +41,10 @@ export function contextMenuRequestResult(request) {
     );
   }
 
-  if (!isActionableModelIndex(menuRequest.modelIndex)) {
+  if (!isActionableSourceIndex(menuRequest.sourceIndex)) {
     return actionResult(
       "openContextMenu",
-      "invalid-model-index",
+      "invalid-source-index",
       false,
       true,
       context,
@@ -54,7 +54,7 @@ export function contextMenuRequestResult(request) {
   return Object.assign(
     actionResult("openContextMenu", "ready", true, false, context),
     {
-      modelIndex: menuRequest.modelIndex,
+      sourceIndex: menuRequest.sourceIndex,
       onContextMenuClosed: menuRequest.onContextMenuClosed,
       onContextMenuOpened: menuRequest.onContextMenuOpened,
       task: menuRequest.task || {},

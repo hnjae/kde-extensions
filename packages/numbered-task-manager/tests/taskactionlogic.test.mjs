@@ -82,25 +82,21 @@ const logic = Object.assign(
   taskMoveLogic,
 );
 const plain = (value) => JSON.parse(JSON.stringify(value));
-const validModelIndex = { valid: true, row: 4 };
-const invalidModelIndex = { valid: false, row: 4 };
-const unknownShapeModelIndex = { row: 4 };
+const sourceIndex = 4;
 const normalTask = {
   entryKey: "normal-task",
-  modelIndex: validModelIndex,
   sourceIndex: 1,
   title: "Normal Task",
 };
 const remoteTask = {
   entryKey: "remote-task",
-  modelIndex: validModelIndex,
+  sourceIndex,
   title: "Remote Task",
 };
 
 assert.deepEqual(
   plain(
     logic.taskActivationRequest("activateTask", normalTask, {
-      requireSourceIndex: true,
       sourceModel: "normal",
     }),
   ),
@@ -109,35 +105,29 @@ assert.deepEqual(
     code: "ready",
     context: {
       entryKey: "normal-task",
-      requireSourceIndex: true,
       sourceIndex: 1,
       sourceModel: "normal",
       title: "Normal Task",
     },
     diagnostic: false,
-    modelIndex: validModelIndex,
     ok: true,
+    sourceIndex: 1,
     sourceModel: "normal",
   },
 );
 
-const invalidNormalActivation = logic.taskActivationRequest(
+const staleModelIndexActivation = logic.taskActivationRequest(
   "activateTask",
-  { entryKey: "bad-task", modelIndex: invalidModelIndex, sourceIndex: 2 },
-  {
-    requireSourceIndex: true,
-    sourceModel: "normal",
-  },
+  Object.assign({}, normalTask, { modelIndex: { valid: false } }),
+  { sourceModel: "normal" },
 );
-assert.equal(invalidNormalActivation.ok, false);
-assert.equal(invalidNormalActivation.code, "invalid-model-index");
-assert.equal(logic.shouldLogActionResult(invalidNormalActivation), true);
+assert.equal(staleModelIndexActivation.ok, true);
+assert.equal(staleModelIndexActivation.code, "ready");
 
 const missingSourceActivation = logic.taskActivationRequest(
   "activateTask",
-  remoteTask,
+  { entryKey: "bad-task", title: "Bad Task" },
   {
-    requireSourceIndex: true,
     sourceModel: "normal",
   },
 );
@@ -145,49 +135,26 @@ assert.equal(missingSourceActivation.ok, false);
 assert.equal(missingSourceActivation.code, "invalid-source-index");
 assert.equal(logic.shouldLogActionResult(missingSourceActivation), true);
 
+const negativeSourceActivation = logic.taskActivationRequest(
+  "activateTask",
+  Object.assign({}, normalTask, { sourceIndex: -1 }),
+  { sourceModel: "normal" },
+);
+assert.equal(negativeSourceActivation.ok, false);
+assert.equal(negativeSourceActivation.code, "invalid-source-index");
+assert.equal(logic.shouldLogActionResult(negativeSourceActivation), true);
+
 assert.equal(
   logic.taskActivationRequest("activateRemoteAttention", remoteTask, {
-    requireSourceIndex: false,
     sourceModel: "remoteAttention",
   }).ok,
   true,
-);
-
-assert.deepEqual(
-  plain(
-    logic.taskActivationRequest(
-      "activateTask",
-      Object.assign({}, normalTask, {
-        modelIndex: unknownShapeModelIndex,
-      }),
-      {
-        requireSourceIndex: true,
-        sourceModel: "normal",
-      },
-    ),
-  ),
-  {
-    action: "activateTask",
-    code: "ready",
-    context: {
-      entryKey: "normal-task",
-      requireSourceIndex: true,
-      sourceIndex: 1,
-      sourceModel: "normal",
-      title: "Normal Task",
-    },
-    diagnostic: false,
-    modelIndex: unknownShapeModelIndex,
-    ok: true,
-    sourceModel: "normal",
-  },
 );
 
 const readyNormalActivation = logic.taskActivationRequest(
   "activateTask",
   normalTask,
   {
-    requireSourceIndex: true,
     sourceModel: "normal",
   },
 );
@@ -202,9 +169,8 @@ assert.deepEqual(
     code: "executed",
     context: {
       entryKey: "normal-task",
-      modelIndexValid: true,
-      requireSourceIndex: true,
       sourceIndex: 1,
+      sourceIndexValid: true,
       sourceModel: "normal",
       title: "Normal Task",
     },
@@ -244,19 +210,19 @@ assert.equal(thrownActivation.context.errorName, "Error");
 assert.equal(logic.shouldLogActionResult(thrownActivation), true);
 
 const projectionDiagnostic = logic.taskEntryDiagnosticResult({
-  code: "unknown-model-index-shape",
+  code: "invalid-number",
   context: {
     publicationKey: "normal:1",
     sourceModel: "normal",
     sourceRow: 3,
   },
-  field: "modelIndex",
+  field: "index",
 });
 assert.deepEqual(plain(projectionDiagnostic), {
   action: "projectTaskEntry",
-  code: "unknown-model-index-shape",
+  code: "invalid-number",
   context: {
-    field: "modelIndex",
+    field: "index",
     publicationKey: "normal:1",
     sourceModel: "normal",
     sourceRow: 3,
@@ -287,10 +253,7 @@ const visibleItems = [
   },
 ];
 
-assert.equal(
-  logic.shortcutActivationRequest(visibleItems, 0).modelIndex,
-  validModelIndex,
-);
+assert.equal(logic.shortcutActivationRequest(visibleItems, 0).sourceIndex, 1);
 assert.equal(
   logic.shortcutActivationRequest(visibleItems, 9).sourceModel,
   "remoteAttention",
@@ -336,7 +299,7 @@ const taskRolePort = { objectName: "taskRolePort" };
 assert.deepEqual(
   plain(
     logic.contextMenuRequestResult({
-      modelIndex: validModelIndex,
+      sourceIndex,
       task: normalTask,
       taskRolePort,
       visualParent,
@@ -347,13 +310,13 @@ assert.deepEqual(
     code: "ready",
     context: {
       entryKey: "normal-task",
-      modelIndexValid: true,
+      sourceIndexValid: true,
       title: "Normal Task",
       visualParentWidth: 128,
     },
     diagnostic: false,
-    modelIndex: validModelIndex,
     ok: true,
+    sourceIndex,
     task: normalTask,
     taskRolePort,
     visualParent,
@@ -362,45 +325,17 @@ assert.deepEqual(
 );
 
 const invalidMenuRequest = logic.contextMenuRequestResult({
-  modelIndex: invalidModelIndex,
+  sourceIndex: -1,
   task: normalTask,
   taskRolePort,
   visualParent,
 });
 assert.equal(invalidMenuRequest.ok, false);
-assert.equal(invalidMenuRequest.code, "invalid-model-index");
+assert.equal(invalidMenuRequest.code, "invalid-source-index");
 assert.equal(logic.shouldLogActionResult(invalidMenuRequest), true);
 
-assert.deepEqual(
-  plain(
-    logic.contextMenuRequestResult({
-      modelIndex: unknownShapeModelIndex,
-      task: normalTask,
-      taskRolePort,
-      visualParent,
-    }),
-  ),
-  {
-    action: "openContextMenu",
-    code: "ready",
-    context: {
-      entryKey: "normal-task",
-      modelIndexValid: true,
-      title: "Normal Task",
-      visualParentWidth: 128,
-    },
-    diagnostic: false,
-    modelIndex: unknownShapeModelIndex,
-    ok: true,
-    task: normalTask,
-    taskRolePort,
-    visualParent,
-    visualParentWidth: 128,
-  },
-);
-
 const missingTaskRolePortRequest = logic.contextMenuRequestResult({
-  modelIndex: validModelIndex,
+  sourceIndex,
   task: normalTask,
   visualParent,
 });
@@ -567,7 +502,7 @@ for (const requestMethod of [
     logic.contextMenuTaskRequest(
       logic.contextMenuTaskCommand(requestMethod),
       taskRequestModel,
-      validModelIndex,
+      sourceIndex,
       normalTask,
     ).ok,
     true,
@@ -592,7 +527,7 @@ assert.deepEqual(
     logic.contextMenuTaskRequest(
       logic.contextMenuTaskCommand("requestMove"),
       taskRequestModel,
-      validModelIndex,
+      sourceIndex,
       normalTask,
     ),
   ),
@@ -601,14 +536,14 @@ assert.deepEqual(
     code: "ready",
     context: {
       entryKey: "normal-task",
-      modelIndexValid: true,
+      sourceIndexValid: true,
       title: "Normal Task",
     },
     diagnostic: false,
-    modelIndex: validModelIndex,
     ok: true,
     requestArguments: [],
     requestMethod: "requestMove",
+    sourceIndex,
   },
 );
 assert.deepEqual(
@@ -616,7 +551,7 @@ assert.deepEqual(
     logic.contextMenuTaskRequest(
       logic.contextMenuTaskCommand("requestVirtualDesktops", ["desktop-a"]),
       taskRequestModel,
-      validModelIndex,
+      sourceIndex,
       normalTask,
     ),
   ),
@@ -625,20 +560,20 @@ assert.deepEqual(
     code: "ready",
     context: {
       entryKey: "normal-task",
-      modelIndexValid: true,
+      sourceIndexValid: true,
       title: "Normal Task",
     },
     diagnostic: false,
-    modelIndex: validModelIndex,
     ok: true,
     requestArguments: [["desktop-a"]],
     requestMethod: "requestVirtualDesktops",
+    sourceIndex,
   },
 );
 const readyMoveRequest = logic.contextMenuTaskRequest(
   logic.contextMenuTaskCommand("requestMove"),
   taskRequestModel,
-  validModelIndex,
+  sourceIndex,
   normalTask,
 );
 assert.deepEqual(
@@ -648,7 +583,7 @@ assert.deepEqual(
     code: "executed",
     context: {
       entryKey: "normal-task",
-      modelIndexValid: true,
+      sourceIndexValid: true,
       title: "Normal Task",
     },
     diagnostic: false,
@@ -668,8 +603,8 @@ assert.deepEqual(plain(thrownMoveRequest), {
     error: "request failed",
     errorMessage: "request failed",
     errorName: "Error",
-    modelIndexValid: true,
     requestMethod: "requestMove",
+    sourceIndexValid: true,
     title: "Normal Task",
   },
   diagnostic: true,
@@ -681,7 +616,7 @@ assert.equal(logic.shouldLogActionResult(thrownMoveRequest), true);
 const missingTaskModelRequest = logic.contextMenuTaskRequest(
   "requestMove",
   null,
-  validModelIndex,
+  sourceIndex,
   normalTask,
 );
 assert.equal(missingTaskModelRequest.ok, false);
@@ -691,11 +626,11 @@ assert.equal(logic.shouldLogActionResult(missingTaskModelRequest), true);
 const invalidTaskRequest = logic.contextMenuTaskRequest(
   "requestMove",
   taskRequestModel,
-  invalidModelIndex,
+  -1,
   normalTask,
 );
 assert.equal(invalidTaskRequest.ok, false);
-assert.equal(invalidTaskRequest.code, "invalid-model-index");
+assert.equal(invalidTaskRequest.code, "invalid-source-index");
 assert.equal(logic.shouldLogActionResult(invalidTaskRequest), true);
 
 const missingMethodRequest = logic.contextMenuTaskRequest(
@@ -703,7 +638,7 @@ const missingMethodRequest = logic.contextMenuTaskRequest(
   {
     requestMove() {},
   },
-  validModelIndex,
+  sourceIndex,
   normalTask,
 );
 assert.equal(missingMethodRequest.ok, false);
@@ -718,7 +653,7 @@ const unsupportedPortMethodRequest = logic.contextMenuTaskRequest(
       return false;
     },
   },
-  validModelIndex,
+  sourceIndex,
   normalTask,
 );
 assert.equal(unsupportedPortMethodRequest.ok, false);
@@ -730,30 +665,24 @@ const unsupportedTaskRequest = logic.contextMenuTaskRequest(
   {
     requestDangerousExistingMethod() {},
   },
-  validModelIndex,
+  sourceIndex,
   normalTask,
 );
 assert.equal(unsupportedTaskRequest.ok, false);
 assert.equal(unsupportedTaskRequest.code, "unsupported-request-method");
 assert.equal(logic.shouldLogActionResult(unsupportedTaskRequest), true);
 
-assert.equal(
-  logic.contextMenuTaskRequest(
-    logic.contextMenuTaskCommand("requestMove"),
-    taskRequestModel,
-    unknownShapeModelIndex,
-    normalTask,
-  ).ok,
-  true,
-);
-
 const executedTaskRequests = [];
 const executionTaskModel = {
-  requestMove(modelIndex) {
-    executedTaskRequests.push(["requestMove", modelIndex]);
+  requestMove(resolvedIndex) {
+    executedTaskRequests.push(["requestMove", resolvedIndex]);
   },
-  requestVirtualDesktops(modelIndex, desktops) {
-    executedTaskRequests.push(["requestVirtualDesktops", modelIndex, desktops]);
+  requestVirtualDesktops(resolvedIndex, desktops) {
+    executedTaskRequests.push([
+      "requestVirtualDesktops",
+      resolvedIndex,
+      desktops,
+    ]);
   },
 };
 assert.deepEqual(
@@ -762,7 +691,7 @@ assert.deepEqual(
       logic.contextMenuTaskRequest(
         logic.contextMenuTaskCommand("requestMove"),
         executionTaskModel,
-        validModelIndex,
+        sourceIndex,
         normalTask,
       ),
       executionTaskModel,
@@ -773,7 +702,7 @@ assert.deepEqual(
     code: "executed",
     context: {
       entryKey: "normal-task",
-      modelIndexValid: true,
+      sourceIndexValid: true,
       title: "Normal Task",
     },
     diagnostic: false,
@@ -781,20 +710,20 @@ assert.deepEqual(
     requestMethod: "requestMove",
   },
 );
-assert.deepEqual(executedTaskRequests, [["requestMove", validModelIndex]]);
+assert.deepEqual(executedTaskRequests, [["requestMove", sourceIndex]]);
 
 logic.executeContextMenuTaskRequest(
   logic.contextMenuTaskRequest(
     logic.contextMenuTaskCommand("requestVirtualDesktops", ["desktop-a"]),
     executionTaskModel,
-    validModelIndex,
+    sourceIndex,
     normalTask,
   ),
   executionTaskModel,
 );
 assert.deepEqual(executedTaskRequests, [
-  ["requestMove", validModelIndex],
-  ["requestVirtualDesktops", validModelIndex, ["desktop-a"]],
+  ["requestMove", sourceIndex],
+  ["requestVirtualDesktops", sourceIndex, ["desktop-a"]],
 ]);
 
 const thrownExecutionRequest = logic.executeContextMenuTaskRequest(
@@ -805,7 +734,7 @@ const thrownExecutionRequest = logic.executeContextMenuTaskRequest(
         throw new Error("request failed");
       },
     },
-    validModelIndex,
+    sourceIndex,
     normalTask,
   ),
   {

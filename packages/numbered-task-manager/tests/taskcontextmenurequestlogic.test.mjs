@@ -12,11 +12,9 @@ const logic = await loadQmlJsModule(
   ),
   ["contextMenuCreationResult", "contextMenuRequestResult"],
 );
-const validModelIndex = { valid: true, row: 4 };
-
 assert.equal(
   logic.contextMenuRequestResult({
-    modelIndex: validModelIndex,
+    sourceIndex: 4,
     task: { entryKey: "task-1", title: "Task" },
     taskRolePort: {},
     visualParent: { width: 320 },
@@ -25,18 +23,18 @@ assert.equal(
 );
 assert.equal(
   logic.contextMenuRequestResult({
-    modelIndex: validModelIndex,
+    sourceIndex: 4,
     taskRolePort: {},
   }).code,
   "missing-visual-parent",
 );
 assert.equal(
   logic.contextMenuRequestResult({
-    modelIndex: { valid: false, row: 4 },
+    sourceIndex: -1,
     taskRolePort: {},
     visualParent: { width: 320 },
   }).code,
-  "invalid-model-index",
+  "invalid-source-index",
 );
 assert.equal(logic.contextMenuCreationResult(null, {}).code, "create-failed");
 assert.equal(

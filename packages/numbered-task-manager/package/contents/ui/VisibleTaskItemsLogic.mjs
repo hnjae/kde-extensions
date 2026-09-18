@@ -124,7 +124,6 @@ export function composeVisibleTaskItems(
     visibleItems.push({
       entry: entries[index],
       kind: normalItemKind,
-      modelIndex: entries[index]?.modelIndex,
       numbered: slotNumber !== 0,
       slotNumber,
       sourceIndex: index,
@@ -139,7 +138,6 @@ export function composeVisibleTaskItems(
       count: Number(snapshot.count || 0),
       entry: target,
       kind: remoteAttentionItemKind,
-      modelIndex: target?.modelIndex,
       numbered: false,
       slotNumber: 0,
       sourceIndex: -1,

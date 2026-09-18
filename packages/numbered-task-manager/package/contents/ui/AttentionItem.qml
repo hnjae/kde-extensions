@@ -16,7 +16,7 @@ QtQuick.Item {
     property bool showTitle: true
     property int titleVisibilityThreshold: TaskMetricsLogic.titleVisibilityThreshold()
     property var iconSource: TaskEntryLogic.remoteAttentionIconFallback()
-    property var modelIndex
+    property int sourceIndex: -1
     property var taskData: ({})
     property bool contextMenuOpen: false
     readonly property int iconExtent: taskShell.iconExtent
@@ -37,7 +37,7 @@ QtQuick.Item {
         anchors.fill: parent
         attention: true
         contextMenuOpen: root.contextMenuOpen
-        modelIndex: root.modelIndex
+        sourceIndex: root.sourceIndex
         naturalWidthMinimum: TaskMetricsLogic.attentionNaturalWidthMinimum()
         showTitle: root.showTitle
         slotWidth: root.slotWidth
