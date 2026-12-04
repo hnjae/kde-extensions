@@ -10,3 +10,6 @@ invokable = "invokable"
 [default.extend-words]
 baed = "baed"
 invokable = "invokable"
+
+[files]
+ignore-dot = false

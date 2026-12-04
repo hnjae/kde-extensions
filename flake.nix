@@ -1,10 +1,11 @@
-# SPDX-FileCopyrightText: 2026 KIM Hyunjae
 # SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-FileCopyrightText: 2026 KIM Hyunjae
+
 {
   description = "A collection of Plasma extensions.";
 
   inputs = {
-    nixpkgs.url = "https://flakehub.com/f/NixOS/nixpkgs/0"; # Most recently published stable
+    nixpkgs.url = "https://flakehub.com/f/DeterminateSystems/nixpkgs-weekly/0"; # stable branch
     flake-parts = {
       url = "github:hercules-ci/flake-parts";
       inputs.nixpkgs-lib.follows = "nixpkgs";
@@ -22,7 +23,6 @@
         inputs.flake-parts.flakeModules.partitions
 
         ./nix/modules/devshell.nix
-        ./nix/modules/treefmt.nix
         ./packages/kwin-ime-refocus/flake-module.nix
         ./packages/kwin-run-or-raise/flake-module.nix
         ./packages/numbered-task-manager/flake-module.nix
@@ -36,13 +36,5 @@
       };
 
       partitions.dev.extraInputsFlake = ./nix/partitions/dev;
-      partitions.dev.module =
-        { inputs, ... }:
-        {
-          imports = [
-            inputs.git-hooks-nix.flakeModule
-            inputs.treefmt-nix.flakeModule
-          ];
-        };
     };
 }

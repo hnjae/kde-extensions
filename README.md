@@ -19,12 +19,12 @@ A monorepo of small, focused Plasma 6 extensions: two KWin scripts that improve 
 
 ## Extensions
 
-| Extension                                               | Type          | Description                                                              |
+| Extension | Type | Description |
 | ------------------------------------------------------- | ------------- | ------------------------------------------------------------------------ |
-| [Tab Pager](packages/tab-pager)                         | Plasma widget | Compact virtual desktop switcher: click or scroll to change desktops     |
+| [Tab Pager](packages/tab-pager) | Plasma widget | Compact virtual desktop switcher: click or scroll to change desktops |
 | [Numbered Task Manager](packages/numbered-task-manager) | Plasma widget | Task manager whose order matches `Meta+1` through `Meta+9` number badges |
-| [KWin Run or Raise](packages/kwin-run-or-raise)         | KWin script   | Shortcuts that raise, cycle, restore, or launch applications             |
-| [KWin IME Refocus](packages/kwin-ime-refocus)           | KWin script   | On-demand focus toggle to recover IME input on Wayland                   |
+| [KWin Run or Raise](packages/kwin-run-or-raise) | KWin script | Shortcuts that raise, cycle, restore, or launch applications |
+| [KWin IME Refocus](packages/kwin-ime-refocus) | KWin script | On-demand focus toggle to recover IME input on Wayland |
 
 Each package directory contains its own README with full behavior, configuration, and usage documentation, plus `docs/spec/` describing the intended user-visible behavior.
 
@@ -79,13 +79,14 @@ nix develop
 
 Common commands from the repository root:
 
-| Command             | Description                                     |
+| Command | Description |
 | ------------------- | ----------------------------------------------- |
-| `just format`       | Format the tree with treefmt                    |
-| `just pre-commit`   | Run pre-commit hooks on all files               |
-| `just ci`           | Run all checks, equivalent to `nix flake check` |
-| `just flake-show`   | Show flake outputs                              |
-| `just flake-update` | Update flake lock files                         |
+| `just format` | Format the tree with treefmt |
+| `just lint` | Run every hook and static check |
+| `just pre-commit` | Run pre-commit hooks on all files |
+| `just ci` | Run `just lint`, then `nix flake check` |
+| `just flake-show` | Show flake outputs |
+| `just flake-update` | Update flake lock files |
 
 Each package has its own justfile with `build`, `test`, `lint`, and `check` recipes. Run them from the package directory:
 

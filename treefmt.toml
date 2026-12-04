@@ -1,0 +1,115 @@
+tree-root-file = "treefmt.toml"
+walk = "git"
+excludes = ["*.lock"]
+
+[formatter.nixfmt]
+command = "nixfmt"
+includes = ["*.nix"]
+priority = 30
+
+[formatter.taplo]
+command = "taplo"
+options = ["fmt"]
+includes = ["*.toml"]
+
+[formatter.just]
+command = "just"
+options = ["--unstable", "--fmt", "--justfile"]
+includes = [
+  "justfile",
+  ".justfile",
+  "**/justfile",
+  "**/.justfile",
+  "*.just",
+  "*.justfile",
+]
+no-positional-arg-support = true
+
+[formatter.rumdl]
+command = "rumdl"
+options = ["fmt"]
+includes = ["*.md", "*.markdown"]
+
+[formatter.shellharden]
+command = "shellharden"
+options = ["--replace"]
+includes = [
+  "*.sh",
+  "*.bash",
+  ".envrc",
+  ".envrc.*",
+  ".env",
+  ".env.*",
+  "**/.envrc",
+  "**/.envrc.*",
+  "**/.env",
+  "**/.env.*",
+]
+priority = 10
+
+[formatter.shfmt]
+command = "shfmt"
+options = ["-w"]
+includes = [
+  "*.sh",
+  "*.bash",
+  ".envrc",
+  ".envrc.*",
+  ".env",
+  ".env.*",
+  "**/.envrc",
+  "**/.envrc.*",
+  "**/.env",
+  "**/.env.*",
+]
+priority = 30
+
+[formatter.biome]
+command = "biome"
+options = ["format", "--write", "--no-errors-on-unmatched"]
+includes = [
+  "*.js",
+  "*.jsx",
+  "*.ts",
+  "*.tsx",
+  "*.mjs",
+  "*.cjs",
+  "*.mts",
+  "*.cts",
+  "*.json",
+  "*.jsonc",
+  "*.css",
+]
+
+[formatter.deadnix]
+command = "deadnix"
+options = ["--edit"]
+includes = ["*.nix"]
+priority = 10
+
+[formatter.statix]
+command = "statix"
+options = ["fix", "--config", "statix.toml"]
+includes = ["*.nix"]
+priority = 20
+no-positional-arg-support = true
+
+[formatter.clang-format]
+command = "clang-format"
+options = ["-i"]
+includes = ["*.c", "*.cc", "*.cpp", "*.h", "*.hh", "*.hpp"]
+
+[formatter.qmlformat]
+command = "qmlformat"
+options = ["-i"]
+includes = ["*.qml"]
+
+[formatter.xmlformat]
+command = "bash"
+options = ["nix/treefmt/xmlformat.sh"]
+includes = ["*.xml", "*.ui"]
+
+[formatter.yamlfmt]
+command = "yamlfmt"
+options = ["-conf", "yamlfmt.yaml"]
+includes = ["*.yaml", "*.yml"]

@@ -8,11 +8,20 @@ _:
     @just --list
 
 alias fmt := format
-alias ci := flake-check
 
 [group('ci')]
 format:
     nix develop ".#default" --command treefmt
+
+[group('ci')]
+lint:
+    nix develop ".#default" --command prek validate-config prek.toml
+    nix develop ".#default" --command prek run --all-files
+    nix develop ".#default" --command prek run --all-files --hook-stage manual
+
+[group('ci')]
+ci: lint
+    nix flake check path:.
 
 [group('dev')]
 pre-commit:

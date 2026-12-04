@@ -8,9 +8,9 @@ disable = [
   "no-inline-html",
 ]
 
-[MD007] # ul-indent
+["ul-indent"]
 indent = 4
 
-[MD060]
-enabled = true    # table-format
-style = "aligned"
+["table-format"]
+enabled = true
+style = "compact"

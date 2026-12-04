@@ -66,6 +66,22 @@
             devPkgs.prek
             devPkgs.shellcheck
             devPkgs.shellharden
+            devPkgs.cocogitto
+            devPkgs.git
+            devPkgs.nixf-diagnose
+            devPkgs.reuse
+            devPkgs.rumdl
+            devPkgs.typos
+
+            # Formatters that treefmt.toml calls:
+            pkgs.biome
+            pkgs.clang-tools
+            pkgs.nixfmt
+            pkgs.shfmt
+            pkgs.taplo
+            pkgs.treefmt
+            pkgs.xmlformat
+            pkgs.yamlfmt
 
             pkgs.clazy
             pkgs.cmake
@@ -87,8 +103,7 @@
             pkgs.kdePackages.qtbase
             pkgs.kdePackages.qtdeclarative
             pkgs.qt6.qtdeclarative
-          ]
-          ++ config.pre-commit.settings.enabledPackages;
+          ];
 
           plasmaExtensions.devShell.qmlImportPaths = [
             "${pkgs.kdePackages.qtdeclarative}/lib/qt-6/qml"
@@ -103,44 +118,14 @@
             "${pkgs.kdePackages.libplasma}/lib/qt-6/plugins"
           ];
 
-          pre-commit = {
-            check.enable = true;
-            pkgs = devPkgs;
-            settings = {
-              package = devPkgs.prek;
-              gitPackage = devPkgs.gitMinimal;
-
-              hooks = {
-                # Static checkers:
-                detect-private-keys.enable = true;
-                cocogitto = {
-                  enable = true;
-                  name = "cog verify";
-                  description = "Lint commit messages with Cocogitto.";
-                  package = devPkgs.cocogitto;
-                  entry = "${lib.getExe devPkgs.cocogitto} verify --file";
-                  stages = [ "commit-msg" ];
-                };
-                reuse.enable = true;
-                rumdl.enable = true;
-                shellcheck.enable = true;
-                typos.enable = true;
-
-                # Formatter entrypoint:
-                treefmt = {
-                  enable = true;
-                  packageOverrides.treefmt = config.treefmt.build.wrapper;
-                };
-              };
-            };
-          };
+          formatter = pkgs.treefmt;
 
           devShells.default = pkgs.mkShellNoCC {
             packages = config.plasmaExtensions.devShell.packages;
 
             shellHook = # sh
             ''
-              ${config.pre-commit.installationScript}
+              prek install --overwrite --quiet
 
               export CC="${clangToolchain}/bin/clang"
               export CXX="${clangToolchain}/bin/clang++"
