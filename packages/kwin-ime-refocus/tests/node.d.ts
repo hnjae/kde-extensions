@@ -63,7 +63,7 @@ declare module "*.mjs" {
   }
 
   interface PackageLayout {
-    readonly buildMainScriptPath: string;
+    readonly buildScriptPaths: readonly string[];
     readonly distMainScriptDir: string;
     readonly distMainScriptPath: string;
     readonly distMetadataPath: string;

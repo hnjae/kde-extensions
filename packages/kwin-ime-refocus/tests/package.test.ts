@@ -188,10 +188,10 @@ test("package layout derives all generated paths from the package definition", (
   );
 
   assert.equal(syntheticLayout.packageDir, "/repo/example");
-  assert.equal(
-    syntheticLayout.buildMainScriptPath,
+  assert.deepEqual(syntheticLayout.buildScriptPaths, [
+    "/repo/example/build/src/refocus.js",
     "/repo/example/build/src/main.js",
-  );
+  ]);
   assert.equal(syntheticLayout.distRoot, "/repo/example/dist/example-package");
   assert.equal(
     syntheticLayout.distMainScriptPath,
@@ -256,11 +256,12 @@ test("package build operation writes generated package files through layout path
   const calls: unknown[] = [];
 
   await buildPackage(syntheticLayout, {
-    async copyFile(source: string, destination: string): Promise<void> {
-      calls.push(["copyFile", source, destination]);
-    },
     async mkdir(directory: string, options: unknown): Promise<void> {
       calls.push(["mkdir", directory, options]);
+    },
+    async readFile(filePath: string): Promise<string> {
+      calls.push(["readFile", filePath]);
+      return `// ${filePath}`;
     },
     async rm(directory: string, options: unknown): Promise<void> {
       calls.push(["rm", directory, options]);
@@ -281,10 +282,12 @@ test("package build operation writes generated package files through layout path
       "/repo/example/dist/example-package/contents/code",
       { recursive: true },
     ],
+    ["readFile", "/repo/example/build/src/refocus.js"],
+    ["readFile", "/repo/example/build/src/main.js"],
     [
-      "copyFile",
-      "/repo/example/build/src/main.js",
+      "writeFile",
       "/repo/example/dist/example-package/contents/code/main.js",
+      "// /repo/example/build/src/refocus.js\n// /repo/example/build/src/main.js",
     ],
     [
       "writeFile",
@@ -455,13 +458,15 @@ test("main script registers an unbound IME recovery shortcut", async () => {
   assert.equal(shortcut.keySequence, "");
 });
 
-test("main script is copied from the compiler runtime bundle", async () => {
-  const [compiledMainScript, packagedMainScript] = await Promise.all([
-    readFile(layout.buildMainScriptPath, "utf8"),
+test("main script is the concatenation of the compiled scripts", async () => {
+  const [compiledScripts, packagedMainScript] = await Promise.all([
+    Promise.all(
+      layout.buildScriptPaths.map((scriptPath) => readFile(scriptPath, "utf8")),
+    ),
     readPackagedMainScript(),
   ]);
 
-  assert.equal(packagedMainScript, compiledMainScript);
+  assert.equal(packagedMainScript, compiledScripts.join("\n"));
 });
 
 test("registered shortcut callback recovers focus for the active window", async () => {

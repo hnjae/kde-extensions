@@ -45,7 +45,7 @@
 
           nativeBuildInputs = [
             pkgs.nodejs
-            pkgs.typescript_5
+            pkgs.typescript_7
           ];
 
           dontConfigure = true;
@@ -53,7 +53,7 @@
           buildPhase = ''
             runHook preBuild
 
-            tsc --project tsconfig.json --outFile build/src/main.js
+            tsc --project tsconfig.json
             node scripts/build-package.mjs
 
             runHook postBuild

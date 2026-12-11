@@ -4,9 +4,9 @@
 import { spawnSync as defaultSpawnSync } from "node:child_process";
 import {
   access as defaultAccess,
-  copyFile as defaultCopyFile,
   mkdir as defaultMkdir,
   mkdtemp as defaultMkdtemp,
+  readFile as defaultReadFile,
   rm as defaultRm,
   writeFile as defaultWriteFile,
 } from "node:fs/promises";
@@ -24,8 +24,8 @@ export class KPackageInstallError extends Error {
 
 export async function buildPackage(layout, operations = {}) {
   const {
-    copyFile = defaultCopyFile,
     mkdir = defaultMkdir,
+    readFile = defaultReadFile,
     rm = defaultRm,
     writeFile = defaultWriteFile,
   } = operations;
@@ -33,7 +33,10 @@ export async function buildPackage(layout, operations = {}) {
   await rm(layout.distRoot, { force: true, recursive: true });
   await mkdir(layout.distMainScriptDir, { recursive: true });
 
-  await copyFile(layout.buildMainScriptPath, layout.distMainScriptPath);
+  const scriptParts = await Promise.all(
+    layout.buildScriptPaths.map((scriptPath) => readFile(scriptPath, "utf8")),
+  );
+  await writeFile(layout.distMainScriptPath, scriptParts.join("\n"));
   await writeFile(
     layout.distMetadataPath,
     `${JSON.stringify(layout.metadata, null, 2)}\n`,

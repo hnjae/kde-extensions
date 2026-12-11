@@ -59,7 +59,7 @@ export interface RefocusApi {
 
 export async function loadRefocusApi(): Promise<RefocusApi> {
   const refocusScript = await readFile(
-    new URL("../../build/src/main.js", import.meta.url),
+    new URL("../../build/src/refocus.js", import.meta.url),
     "utf8",
   );
   const sandbox: {

@@ -1,8 +1,10 @@
 {
   "compilerOptions": {
     "forceConsistentCasingInFileNames": true,
-    "module": "none",
+    "module": "esnext",
     "noEmitOnError": true,
+    "outDir": "build/src",
+    "rootDir": "src",
     "skipLibCheck": true,
     "strict": true,
     "target": "ES2020",

@@ -17,7 +17,7 @@
           pkgs.kdePackages.kpackage
           pkgs.kdePackages.kwin
           pkgs.nodejs
-          pkgs.typescript_5
+          pkgs.typescript_7
         ];
 
         dontConfigure = true;
@@ -28,7 +28,7 @@
 
           cd packages/kwin-ime-refocus
 
-          tsc --project tsconfig.json --outFile build/src/main.js
+          tsc --project tsconfig.json
           node scripts/build-package.mjs
           tsc --project tests/tsconfig.json
 

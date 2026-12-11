@@ -31,7 +31,10 @@ export function createInstalledPackageLayout(dataHome, definition) {
 }
 
 export function createPackageLayout(packageDir, definition) {
-  const buildMainScriptPath = path.join(packageDir, "build", "src", "main.js");
+  // Concatenation order: main.js uses the KWinImeRefocus namespace from refocus.js.
+  const buildScriptPaths = ["refocus.js", "main.js"].map((file) =>
+    path.join(packageDir, "build", "src", file),
+  );
   const packageJsonPath = path.join(packageDir, "package.json");
   const kpackageJsonPath = path.join(packageDir, "kpackage.json");
   const distRoot = path.join(packageDir, "dist", definition.packageName);
@@ -42,7 +45,7 @@ export function createPackageLayout(packageDir, definition) {
   );
 
   return {
-    buildMainScriptPath,
+    buildScriptPaths,
     distMainScriptDir: path.dirname(distMainScriptPath),
     distMainScriptPath,
     distMetadataPath: path.join(distRoot, metadataFileName),

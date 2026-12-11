@@ -39,7 +39,7 @@
 
           nativeBuildInputs = [
             pkgs.nodejs
-            pkgs.typescript_5
+            pkgs.typescript_7
           ];
 
           dontConfigure = true;
