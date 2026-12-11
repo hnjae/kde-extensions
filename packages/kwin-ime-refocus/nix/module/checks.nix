@@ -17,7 +17,7 @@
           pkgs.kdePackages.kpackage
           pkgs.kdePackages.kwin
           pkgs.nodejs
-          pkgs.typescript
+          pkgs.typescript_5
         ];
 
         dontConfigure = true;
@@ -28,16 +28,25 @@
 
           cd packages/kwin-ime-refocus
 
-          tsc --noEmit --project tsconfig.json
-          tsc --noEmit --project tests/tsconfig.json
-          biome ci --config-path ../../biome.json kpackage.json package.json scripts src tests tsconfig.json
           tsc --project tsconfig.json --outFile build/src/main.js
           node scripts/build-package.mjs
-          node scripts/check-kpackage.mjs
           tsc --project tests/tsconfig.json
-          node --test build-tests/*.test.js
 
           runHook postBuild
+        '';
+
+        doCheck = true;
+
+        checkPhase = ''
+          runHook preCheck
+
+          tsc --noEmit --project tsconfig.json
+          tsc --noEmit --project tests/tsconfig.json
+          (cd ../.. && biome ci --config-path biome.json packages/kwin-ime-refocus/kpackage.json packages/kwin-ime-refocus/package.json packages/kwin-ime-refocus/scripts packages/kwin-ime-refocus/src packages/kwin-ime-refocus/tests packages/kwin-ime-refocus/tsconfig.json)
+          node scripts/check-kpackage.mjs
+          node --test build-tests/*.test.js
+
+          runHook postCheck
         '';
 
         installPhase = ''

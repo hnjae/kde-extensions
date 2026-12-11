@@ -23,6 +23,7 @@
             root = repoRoot;
             fileset = lib.fileset.unions [
               ../../../../biome.json
+              ../../../../.editorconfig
               ../../package.json
               ../../scripts
               ../../src
@@ -38,7 +39,7 @@
 
           nativeBuildInputs = [
             pkgs.nodejs
-            pkgs.typescript
+            pkgs.typescript_5
           ];
 
           dontConfigure = true;

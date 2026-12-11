@@ -44,7 +44,7 @@ clean:
 check-local:
     nix develop "{{ dev_shell }}" -c tsc --noEmit --project tsconfig.json
     nix develop "{{ dev_shell }}" -c tsc --noEmit --project tests/tsconfig.json
-    nix develop "{{ dev_shell }}" -c biome ci --config-path ../../biome.json kpackage.json package.json scripts src tests tsconfig.json
+    nix develop "{{ dev_shell }}" -c sh -c 'cd ../.. && biome ci --config-path biome.json packages/kwin-ime-refocus/kpackage.json packages/kwin-ime-refocus/package.json packages/kwin-ime-refocus/scripts packages/kwin-ime-refocus/src packages/kwin-ime-refocus/tests packages/kwin-ime-refocus/tsconfig.json'
     nix develop "{{ dev_shell }}" -c tsc --project tsconfig.json --outFile build/src/main.js
     nix develop "{{ dev_shell }}" -c node scripts/build-package.mjs
     nix develop "{{ dev_shell }}" -c node scripts/check-kpackage.mjs
@@ -53,7 +53,7 @@ check-local:
 
 [group('lint')]
 lint: typecheck
-    nix develop "{{ dev_shell }}" -c biome ci --config-path ../../biome.json kpackage.json package.json scripts src tests tsconfig.json
+    nix develop "{{ dev_shell }}" -c sh -c 'cd ../.. && biome ci --config-path biome.json packages/kwin-ime-refocus/kpackage.json packages/kwin-ime-refocus/package.json packages/kwin-ime-refocus/scripts packages/kwin-ime-refocus/src packages/kwin-ime-refocus/tests packages/kwin-ime-refocus/tsconfig.json'
 
 [group('lint')]
 typecheck:

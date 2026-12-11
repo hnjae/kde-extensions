@@ -23,7 +23,7 @@
         pkgs.kdePackages.kpackage
         pkgs.kdePackages.kwin
         pkgs.nodejs
-        pkgs.typescript
+        pkgs.typescript_5
         pkgs.zip
       ];
     };
