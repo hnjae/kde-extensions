@@ -38,4 +38,3 @@ flake-show:
 [group('nix')]
 flake-update:
     nix flake update
-    nix flake update --flake ./nix/partitions/dev

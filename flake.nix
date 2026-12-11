@@ -5,7 +5,7 @@
   description = "A collection of Plasma extensions.";
 
   inputs = {
-    nixpkgs.url = "https://flakehub.com/f/DeterminateSystems/nixpkgs-weekly/0"; # stable branch
+    nixpkgs.url = "https://flakehub.com/f/NixOS/nixpkgs/0"; # Most recently published stable
     flake-parts = {
       url = "github:hercules-ci/flake-parts";
       inputs.nixpkgs-lib.follows = "nixpkgs";
@@ -20,21 +20,11 @@
       ];
 
       imports = [
-        inputs.flake-parts.flakeModules.partitions
-
         ./nix/modules/devshell.nix
         ./packages/kwin-ime-refocus/flake-module.nix
         ./packages/kwin-run-or-raise/flake-module.nix
         ./packages/numbered-task-manager/flake-module.nix
         ./packages/tab-pager/flake-module.nix
       ];
-
-      partitionedAttrs = {
-        checks = "dev";
-        devShells = "dev";
-        formatter = "dev";
-      };
-
-      partitions.dev.extraInputsFlake = ./nix/partitions/dev;
     };
 }

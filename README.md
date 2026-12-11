@@ -44,14 +44,14 @@ Add the flake to your inputs, then install the packages you want:
 
 ```nix
 {
-  inputs.kde-plasma-extensions.url = "github:hnjae/kde-plasma-extensions";
+  inputs.kde-extensions.url = "github:hnjae/kde-extensions";
 
   # In your configuration:
   environment.systemPackages = [
-    inputs.kde-plasma-extensions.packages.${pkgs.stdenv.hostPlatform.system}.tab-pager
-    inputs.kde-plasma-extensions.packages.${pkgs.stdenv.hostPlatform.system}.numbered-task-manager
-    inputs.kde-plasma-extensions.packages.${pkgs.stdenv.hostPlatform.system}.kwin-run-or-raise
-    inputs.kde-plasma-extensions.packages.${pkgs.stdenv.hostPlatform.system}.kwin-ime-refocus
+    inputs.kde-extensions.packages.${pkgs.stdenv.hostPlatform.system}.tab-pager
+    inputs.kde-extensions.packages.${pkgs.stdenv.hostPlatform.system}.numbered-task-manager
+    inputs.kde-extensions.packages.${pkgs.stdenv.hostPlatform.system}.kwin-run-or-raise
+    inputs.kde-extensions.packages.${pkgs.stdenv.hostPlatform.system}.kwin-ime-refocus
   ];
 }
 ```
@@ -63,7 +63,7 @@ Then rebuild your system and restart Plasma Shell or log out and back in.
 KWin scripts can be built from a package directory. The build runs in the repository's development shell:
 
 ```sh
-nix develop 'github:hnjae/kde-plasma-extensions' -c just build-kpackage
+nix develop 'github:hnjae/kde-extensions' -c just build-kpackage
 kpackagetool6 --type=KWin/Script --install dist/kwin-run-or-raise-0.1.0.kwinscript
 ```
 
@@ -99,4 +99,4 @@ just test
 ### Repository layout
 
 - `packages/` — one directory per extension, self-contained with sources, tests, Nix packaging, and specs
-- `nix/` — shared flake modules and the dev-partition flake
+- `nix/` — shared flake modules
