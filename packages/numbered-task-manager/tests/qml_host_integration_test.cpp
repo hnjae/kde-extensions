@@ -29,7 +29,7 @@ void QmlHostIntegrationTest::dragHandlerReachesDropArea() {
   QMimeData mimeData;
   mimeData.setData(QStringLiteral("application/x-numbered-task"),
                    QByteArrayLiteral("1"));
-  QDragEnterEvent enterEvent(QPoint(280, 44), Qt::MoveAction, &mimeData,
+  QDragEnterEvent enterEvent(QPointF(280, 44), Qt::MoveAction, &mimeData,
                              Qt::LeftButton, Qt::NoModifier);
   QCoreApplication::sendEvent(&view, &enterEvent);
   QVERIFY(enterEvent.isAccepted());
@@ -43,7 +43,7 @@ void QmlHostIntegrationTest::dragHandlerReachesDropArea() {
   root->setProperty("acceptDrops", false);
   root->setProperty("accepted", false);
   root->setProperty("droppedSource", -1);
-  QDragEnterEvent rejectedEvent(QPoint(280, 44), Qt::MoveAction, &mimeData,
+  QDragEnterEvent rejectedEvent(QPointF(280, 44), Qt::MoveAction, &mimeData,
                                 Qt::LeftButton, Qt::NoModifier);
   QCoreApplication::sendEvent(&view, &rejectedEvent);
   QVERIFY(!rejectedEvent.isAccepted());
