@@ -162,7 +162,7 @@ PlasmoidItem {
         groupMode: TaskManager.TasksModel.GroupDisabled
         hideActivatedLaunchers: false
         launchInPlace: true
-        launcherList: Plasmoid.configuration.launchers || []
+        launcherList: Plasmoid.configuration.launchers || [] // qmllint disable missing-property
         separateLaunchers: true
         sortMode: TaskManager.TasksModel.SortManual
         taskReorderingEnabled: true

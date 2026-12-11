@@ -74,6 +74,7 @@ let
       --ignore-settings \
       --max-warnings 0 \
       --unqualified disable \
+      --id-shadows-member disable \
       -I "$install_prefix/lib/qt-6/qml" \
       ${qmlImportFlags} \
       "''${qml_sources[@]}"
@@ -82,7 +83,7 @@ let
   clangTidy = ''
     ${mkClangAnalysisArgs "-extra-arg="}
 
-    python3 ${pkgs.llvmPackages.clang-unwrapped}/bin/run-clang-tidy \
+    python3 ${pkgs.llvmPackages.clang-tools}/bin/run-clang-tidy \
       -p "$build_dir" \
       -j "''${NIX_BUILD_CORES:-$(nproc)}" \
       -quiet \
