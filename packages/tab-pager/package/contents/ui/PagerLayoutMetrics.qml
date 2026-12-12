@@ -14,9 +14,11 @@ QtQuick.QtObject {
 
     readonly property var calculatedMetrics: PagerLayoutMetricsLogic.calculateLayoutMetrics(verticalPanel, contentImplicitWidth, contentImplicitHeight)
 
-    readonly property int desktopGap: calculatedMetrics.desktopGap
+    // The measured content size depends on these two values, so they must not
+    // read calculatedMetrics or the measurement would depend on itself.
+    readonly property int desktopGap: PagerLayoutMetricsLogic.layoutDesktopGap()
+    readonly property real fillMinimumExtent: PagerLayoutMetricsLogic.layoutFillMinimumExtent()
     readonly property bool fillHeight: calculatedMetrics.fillHeight
-    readonly property real fillMinimumExtent: calculatedMetrics.fillMinimumExtent
     readonly property bool fillWidth: calculatedMetrics.fillWidth
     readonly property int horizontalPanelCrossAxisInset: calculatedMetrics.horizontalPanelCrossAxisInset
     readonly property int panelCrossAxisInset: calculatedMetrics.panelCrossAxisInset

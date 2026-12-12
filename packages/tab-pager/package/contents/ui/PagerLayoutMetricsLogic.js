@@ -7,6 +7,14 @@ const horizontalPanelCrossAxisInset = 0;
 const unsetPreferredExtent = -1;
 const verticalPanelCrossAxisInset = 0;
 
+function layoutDesktopGap() {
+  return desktopGap;
+}
+
+function layoutFillMinimumExtent() {
+  return fillMinimumExtent;
+}
+
 function calculateLayoutMetrics(
   verticalPanel,
   contentImplicitWidth,
