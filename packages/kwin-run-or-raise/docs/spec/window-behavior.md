@@ -34,5 +34,5 @@ When a matching window is found:
 
 ## Launching An Application
 
-- When no matching window is found in the current virtual desktop and current Activity, KDE handles it the same way it handles launching the assigned application from KDE's application launcher.
+- When no matching window is found in the current virtual desktop and current Activity, the launch helper starts the assigned application from its Desktop Entry.
 - This does not guarantee that a new window will appear. A single-instance application may reuse an existing process or window, and the application or the user's KDE settings may choose where the resulting window appears.

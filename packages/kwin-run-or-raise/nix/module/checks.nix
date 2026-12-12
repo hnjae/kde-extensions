@@ -55,6 +55,9 @@
           packageRoot="${package}/share/kwin/scripts/${package.pluginId}"
           test -f "$packageRoot/metadata.json"
           test -f "$packageRoot/contents/code/main.js"
+          test -x "${package}/libexec/kwin-run-or-raise-launcher"
+          grep -q "Exec=${package}/libexec/kwin-run-or-raise-launcher" \
+            "${package}/share/dbus-1/services/org.hnjae.KwinRunOrRaise.Launcher.service"
 
           touch "$out"
           runHook postInstall

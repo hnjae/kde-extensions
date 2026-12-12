@@ -2,7 +2,7 @@
 
 KWin Run or Raise lets the user assign global shortcuts to applications.
 
-When the user presses a configured shortcut, KWin Run or Raise brings the matching application to the front, cycles to another matching window, or launches the application through KDE's application launcher.
+When the user presses a configured shortcut, KWin Run or Raise brings the matching application to the front, cycles to another matching window, or launches the application.
 
 ## Example
 
@@ -14,7 +14,7 @@ When `Meta+W` is pressed:
 2. If Firefox is already focused and only one Firefox window exists in the current virtual desktop and current Activity, nothing changes.
 3. If a Firefox window is visible in the current virtual desktop and current Activity, that window is raised and focused.
 4. If only minimized Firefox windows exist in the current virtual desktop and current Activity, the most recently used Firefox window is restored, raised, and focused.
-5. If no Firefox window exists in the current virtual desktop and current Activity, Firefox is launched through KDE's application launcher.
+5. If no Firefox window exists in the current virtual desktop and current Activity, Firefox is launched.
 6. Firefox windows on other virtual desktops or other Activities are ignored.
 
 ## Out Of Scope

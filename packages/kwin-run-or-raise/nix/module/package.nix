@@ -14,6 +14,7 @@
           source = lib.fileset.toSource {
             root = packageRoot;
             fileset = lib.fileset.unions [
+              ../../launcher
               ../../scripts
               ../../src
               ../../tsconfig.json
@@ -32,17 +33,28 @@
             ];
           };
         in
-        pkgs.stdenvNoCC.mkDerivation {
+        pkgs.stdenv.mkDerivation {
           pname = "kwin-run-or-raise";
           inherit version;
           src = source;
 
           nativeBuildInputs = [
+            pkgs.cmake
+            pkgs.kdePackages.extra-cmake-modules
+            pkgs.ninja
             pkgs.nodejs
             pkgs.typescript_7
           ];
 
+          buildInputs = [
+            pkgs.kdePackages.kcoreaddons
+            pkgs.kdePackages.kio
+            pkgs.kdePackages.kservice
+            pkgs.kdePackages.qtbase
+          ];
+
           dontConfigure = true;
+          dontWrapQtApps = true;
 
           buildPhase = ''
             runHook preBuild
@@ -50,16 +62,28 @@
             tsc --project tsconfig.json
             node scripts/build-package.mjs
 
+            cmake -S launcher -B launcher-build -G Ninja
+            cmake --build launcher-build
+
             runHook postBuild
           '';
 
           installPhase = ''
-            runHook preInstall
+                        runHook preInstall
 
-            install -d "$out/share/kwin/scripts/${pluginId}"
-            cp -R dist/kwin-run-or-raise/. "$out/share/kwin/scripts/${pluginId}/"
+                        install -d "$out/share/kwin/scripts/${pluginId}"
+                        cp -R dist/kwin-run-or-raise/. "$out/share/kwin/scripts/${pluginId}/"
 
-            runHook postInstall
+                        cmake --install launcher-build --prefix "$out"
+
+                        install -d "$out/share/dbus-1/services"
+                        cat > "$out/share/dbus-1/services/org.hnjae.KwinRunOrRaise.Launcher.service" <<EOF
+            [D-BUS Service]
+            Name=org.hnjae.KwinRunOrRaise.Launcher
+            Exec=$out/libexec/kwin-run-or-raise-launcher
+            EOF
+
+                        runHook postInstall
           '';
 
           passthru = {

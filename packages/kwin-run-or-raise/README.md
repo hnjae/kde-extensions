@@ -26,6 +26,17 @@ Install from File, or install it from the command line:
 kpackagetool6 --type=KWin/Script --install dist/kwin-run-or-raise-0.1.0.kwinscript
 ```
 
+## Launch Helper
+
+The script cannot start a process itself. Launching an application therefore
+needs the `org.hnjae.KwinRunOrRaise.Launcher` D-Bus service, which the Nix
+package installs with its `.service` file and helper executable. The helper
+starts the Desktop Entry through KIO and exits after it is idle.
+
+A standalone `.kwinscript` archive does not include the helper or its D-Bus
+service file. With an archive-only install, raising, cycling, and restoring
+windows work, but launching a missing application logs a failure instead.
+
 ## Configuration
 
 The script exposes 16 fixed binding slots in the KWin script configuration UI.
@@ -69,7 +80,7 @@ When a shortcut is pressed:
 4. If only minimized matching windows exist, the most recently used minimized
    match is restored, raised, and focused.
 5. If no matching window exists in the current desktop and Activity, the script
-   asks KDE's launcher to start the configured Desktop Entry ID.
+   asks the launch helper to start the configured Desktop Entry ID.
 
 Cycling uses the script's most-recently-used activation order. KWin does not
 expose the task switcher ordering directly to scripts.

@@ -125,19 +125,18 @@ test("ignores matching windows outside the current desktop and activity", async 
 
   harness.registeredShortcuts[0].callback();
 
-  assert.deepEqual(harness.dbusCalls, [
+  assert.deepEqual(
+    harness.dbusCalls.map((call) => call.slice(0, 5)),
     [
-      "org.kde.klauncher",
-      "/KLauncher",
-      "org.kde.KLauncher",
-      "start_service_by_desktop_name",
-      "firefox",
-      [],
-      [],
-      "",
-      false,
+      [
+        "org.hnjae.KwinRunOrRaise.Launcher",
+        "/Launcher",
+        "org.hnjae.KwinRunOrRaise.Launcher",
+        "launchDesktopEntry",
+        "firefox",
+      ],
     ],
-  ]);
+  );
   assert.deepEqual(harness.raisedWindows, []);
   assert.equal(harness.workspace.activeWindow, null);
 });
@@ -157,19 +156,18 @@ test("ignores non user-facing matching windows", async () => {
 
   harness.registeredShortcuts[0].callback();
 
-  assert.deepEqual(harness.dbusCalls, [
+  assert.deepEqual(
+    harness.dbusCalls.map((call) => call.slice(0, 5)),
     [
-      "org.kde.klauncher",
-      "/KLauncher",
-      "org.kde.KLauncher",
-      "start_service_by_desktop_name",
-      "firefox",
-      [],
-      [],
-      "",
-      false,
+      [
+        "org.hnjae.KwinRunOrRaise.Launcher",
+        "/Launcher",
+        "org.hnjae.KwinRunOrRaise.Launcher",
+        "launchDesktopEntry",
+        "firefox",
+      ],
     ],
-  ]);
+  );
   assert.deepEqual(harness.raisedWindows, []);
   assert.equal(harness.workspace.activeWindow, null);
 });
@@ -242,7 +240,7 @@ test("does nothing when the active matching window is the only candidate", async
   assert.equal(harness.workspace.activeWindow, onlyWindow);
 });
 
-test("launches through klauncher when no matching window exists", async () => {
+test("launches through the launch helper when no matching window exists", async () => {
   const harness = await runScript({
     config: {
       Binding01DesktopEntryId: "firefox.desktop",
@@ -253,19 +251,18 @@ test("launches through klauncher when no matching window exists", async () => {
 
   harness.registeredShortcuts[0].callback();
 
-  assert.deepEqual(harness.dbusCalls, [
+  assert.deepEqual(
+    harness.dbusCalls.map((call) => call.slice(0, 5)),
     [
-      "org.kde.klauncher",
-      "/KLauncher",
-      "org.kde.KLauncher",
-      "start_service_by_desktop_name",
-      "firefox.desktop",
-      [],
-      [],
-      "",
-      false,
+      [
+        "org.hnjae.KwinRunOrRaise.Launcher",
+        "/Launcher",
+        "org.hnjae.KwinRunOrRaise.Launcher",
+        "launchDesktopEntry",
+        "firefox.desktop",
+      ],
     ],
-  ]);
+  );
   assert.deepEqual(harness.raisedWindows, []);
 });
 

@@ -89,7 +89,7 @@ test("falls back across supported KWin window sources", async () => {
   assert.equal(emptyRuntime.windows().length, 0);
 });
 
-test("launches desktop entries through klauncher and reports failures", async () => {
+test("launches desktop entries through the launch helper and reports failures", async () => {
   const runOrRaise = await loadRuntime();
   const dbusCalls: unknown[][] = [];
   const prints: string[] = [];
@@ -106,20 +106,30 @@ test("launches desktop entries through klauncher and reports failures", async ()
   runtime.launchDesktopEntry("firefox.desktop");
   runtime.log("test log");
 
-  assert.deepEqual(plainJson(dbusCalls), [
+  assert.deepEqual(
+    dbusCalls.map((call) => call.slice(0, 5)),
     [
-      "org.kde.klauncher",
-      "/KLauncher",
-      "org.kde.KLauncher",
-      "start_service_by_desktop_name",
-      "firefox.desktop",
-      [],
-      [],
-      "",
-      false,
+      [
+        "org.hnjae.KwinRunOrRaise.Launcher",
+        "/Launcher",
+        "org.hnjae.KwinRunOrRaise.Launcher",
+        "launchDesktopEntry",
+        "firefox.desktop",
+      ],
     ],
-  ]);
+  );
+  assert.equal(typeof dbusCalls[0][5], "function");
   assert.deepEqual(prints, ["test log"]);
+
+  const launchCallback = dbusCalls[0][5] as (launched: unknown) => void;
+  launchCallback(true);
+  assert.deepEqual(prints, ["test log"]);
+
+  launchCallback(false);
+  assert.deepEqual(prints, [
+    "test log",
+    "Run or Raise: failed to launch firefox.desktop",
+  ]);
 
   const failingRuntime = runOrRaise.createKWinRuntime({
     callDBus(): void {

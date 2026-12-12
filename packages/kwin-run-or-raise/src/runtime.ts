@@ -33,15 +33,16 @@ namespace RunOrRaise {
       launchDesktopEntry(desktopEntryId: string): void {
         try {
           callDBus(
-            "org.kde.klauncher",
-            "/KLauncher",
-            "org.kde.KLauncher",
-            "start_service_by_desktop_name",
+            "org.hnjae.KwinRunOrRaise.Launcher",
+            "/Launcher",
+            "org.hnjae.KwinRunOrRaise.Launcher",
+            "launchDesktopEntry",
             desktopEntryId,
-            [],
-            [],
-            "",
-            false,
+            (launched: unknown) => {
+              if (launched !== true) {
+                print(`Run or Raise: failed to launch ${desktopEntryId}`);
+              }
+            },
           );
         } catch (error) {
           print(
