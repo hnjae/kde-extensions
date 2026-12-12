@@ -10,6 +10,7 @@ system := `nix eval --raw --impure --expr builtins.currentSystem`
 package := "kwin-ime-refocus"
 root := "path:../.."
 dev_shell := root + "#default"
+package_attr := root + "#" + package
 check_attr := root + "#checks." + system + "." + package + "-check"
 
 _:
@@ -17,7 +18,7 @@ _:
 
 [group('build')]
 build:
-    nix build "{{ dev_shell }}" --no-link --print-out-paths
+    nix build "{{ package_attr }}" --no-link --print-out-paths
 
 [group('ci')]
 check:
