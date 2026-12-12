@@ -38,6 +38,7 @@
 
           extraBuildInputs = [
             pkgs.kdePackages.kconfig
+            pkgs.kdePackages.kglobalaccel
             pkgs.kdePackages.kio
             pkgs.kdePackages.knotifications
             pkgs.kdePackages.kservice

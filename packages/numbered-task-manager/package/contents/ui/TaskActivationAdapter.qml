@@ -4,6 +4,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick as QtQuick
+import org.hnjae.numberedtaskmanager as NumberedTaskManager
 import "TaskActivationLogic.mjs" as TaskActivationLogic
 import "VisibleTaskItemsLogic.mjs" as VisibleTaskItemsLogic
 
@@ -15,6 +16,12 @@ QtQuick.QtObject {
     property var visibleTaskItems
 
     signal actionResult(var result)
+
+    readonly property NumberedTaskManager.TaskEntryShortcutBackend shortcutBackend: NumberedTaskManager.TaskEntryShortcutBackend {
+        onActivateRequested: index => {
+            root.activateTaskAtIndex(index);
+        }
+    }
 
     function activateTaskAtIndex(index) {
         const result = TaskActivationLogic.shortcutActivationRequest(visibleTaskItems, index);

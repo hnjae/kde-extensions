@@ -19,7 +19,7 @@ include(KDECompilerSettings NO_POLICY_SCOPE)
 include(CTest)
 
 find_package(Qt6 REQUIRED COMPONENTS Core Gui Qml Quick Test)
-find_package(KF6 REQUIRED COMPONENTS Config KIO Service)
+find_package(KF6 REQUIRED COMPONENTS Config GlobalAccel KIO Service)
 
 set(CMAKE_AUTOMOC ON)
 set(CMAKE_CXX_STANDARD 20)
@@ -34,6 +34,10 @@ add_library(numberedtaskmanagerplugin SHARED
     src/numberedtaskmanagerplugin.h
     src/taskcontextmenubackend.cpp
     src/taskcontextmenubackend.h
+    src/taskentryshortcutbackend.cpp
+    src/taskentryshortcutbackend.h
+    src/taskentryshortcutlogic.cpp
+    src/taskentryshortcutlogic.h
 )
 set_target_properties(numberedtaskmanagerplugin PROPERTIES
     LIBRARY_OUTPUT_DIRECTORY "${QML_BUILD_DIR}/${QML_MODULE_DIR}"
@@ -48,6 +52,7 @@ target_link_libraries(numberedtaskmanagerplugin PRIVATE
     Qt6::Gui
     Qt6::Qml
     KF6::ConfigCore
+    KF6::GlobalAccel
     KF6::KIOGui
     KF6::Service
 )
@@ -73,6 +78,17 @@ if(BUILD_TESTING)
     set_tests_properties(desktopactionlogic_test PROPERTIES
         ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
     )
+
+    add_executable(taskentryshortcutlogic_test
+        src/taskentryshortcutlogic.cpp
+        src/taskentryshortcutlogic.h
+        tests/taskentryshortcutlogic_test.cpp
+    )
+    target_link_libraries(taskentryshortcutlogic_test PRIVATE
+        Qt6::Gui
+        Qt6::Test
+    )
+    add_test(NAME taskentryshortcutlogic_test COMMAND taskentryshortcutlogic_test)
 
     add_library(numberedtaskmanagertestplugin SHARED
         tests/qml/testtaskmodel.cpp

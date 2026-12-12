@@ -7,9 +7,7 @@ task order aligned with `Meta+1` through `Meta+9`. The first nine normal tasks
 show number badges, later tasks remain visible without badges, and `Meta+0`
 activates the final visible item.
 
-Plasma delivers `Meta+0` through the global shortcut action named
-`Activate Task Manager Entry 10`. If that action has no shortcut on the target
-system, bind it to `Meta+0` in Plasma's shortcut settings.
+The widget registers its own shortcuts, under the `Numbered Task Manager` component in the system shortcut settings. `Meta+1` through `Meta+9` are bound by default. `Meta+0` is not bound because Plasma uses it for `Zoom to Actual Size`; assign it to `Activate Numbered Task Manager Entry 10` yourself. When KDE's built-in task manager applet is also on a panel, remove its `Meta+1` through `Meta+9` bindings, because only one component can respond to a key press.
 
 ## Implemented v1 behavior
 

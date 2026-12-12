@@ -265,6 +265,7 @@ let
 
   checkBuildInputs = [
     pkgs.kdePackages.kconfig
+    pkgs.kdePackages.kglobalaccel
     pkgs.kdePackages.kio
     pkgs.kdePackages.kservice
     pkgs.kdePackages.qtbase
